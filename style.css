@@ -21,3 +21,18 @@ header {
     background: rgb(185, 185, 235);
     position: relative;
 }
+
+/* HERO */
+.hero {
+    height: 400px;
+    background: url('logo.jpeg') no-repeat center top;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: tomato;
+    text-align: center;
+}
+.hero-text{
+    font-family: Mea Culpa, cursive;
+}
