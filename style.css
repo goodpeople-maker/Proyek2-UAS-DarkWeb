@@ -36,3 +36,11 @@ header {
 .hero-text{
     font-family: Mea Culpa, cursive;
 }
+
+/* BOOKING FULL BACKGROUND */
+.booking-section {
+    position: relative; /* penting */
+    background: url('nama.png') no-repeat center bottom;
+    background-size: cover;
+    padding: 60px 0;
+}
