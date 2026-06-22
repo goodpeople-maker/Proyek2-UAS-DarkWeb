@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DarkPalace - Masuk ke akun Anda untuk mengakses reservasi hotel dan villa mewah.">
+  <meta name="keywords" content="login DarkPalace, masuk akun, reservasi hotel, penginapan premium">
+  <meta name="author" content="DarkPalace">
+  <title>Login - DarkPalace</title>
+  <link rel="stylesheet" href="style (1).css">
+</head>
+<body>
+
+  <!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+          <div class="logo-icon">D</div>
+          <div class="logo-text">Dark<span>Palace</span></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="login.html" class="btn btn-primary btn-sm active" aria-current="page">Login</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT - LOGIN PAGE
+       ============================================ -->
+  <main id="main-content">
+
+    <section class="login-page" aria-label="Halaman login">
+      <div class="login-container">
+
+        <div class="login-card">
+
+          <!-- Login Header -->
+          <div class="login-header">
+            <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+              <div class="logo-icon">D</div>
+              <div class="logo-text">Dark<span>Palace</span></div>
+            </a>
+            <h1>Selamat Datang</h1>
+            <p>Masuk ke akun Anda untuk melanjutkan</p>
+          </div>
+
+          <!-- CSS-only Tab Radio Inputs (must be direct children of login-card for sibling selectors) -->
+          <input type="radio" id="tab-admin" name="login-tab">
+          <input type="radio" id="tab-tamu" name="login-tab" checked>
+          <input type="radio" id="tab-internal" name="login-tab">
+
+          <!-- Tab Labels -->
+          <div class="login-tabs">
+            <label for="tab-admin">Admin</label>
+            <label for="tab-tamu">Tamu</label>
+            <label for="tab-internal">Internal</label>
+          </div>
+
+          <!-- Tab Content: Admin -->
+          <div class="tab-content content-admin">
+            <span class="role-badge role-badge--admin">Akses Administrator</span>
+            <form action="profile.html" method="GET">
+              <div class="form-group">
+                <label for="admin-email">Email / Username</label>
+                <input type="text" id="admin-email" name="admin-email" placeholder="Masukkan email atau username" required>
+              </div>
+              <div class="form-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="admin-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="admin-remember"> Ingat saya
+                </label>
+                <a href="#" class="forgot-link">Lupa password?</a>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Admin</button>
+            </form>
+            <p class="login-note">Khusus untuk staf manajemen hotel</p>
+          </div>
+
+          <!-- Tab Content: Tamu (default shown) -->
+          <div class="tab-content content-tamu">
+            <span class="role-badge role-badge--tamu">Akses Tamu</span>
+            <form action="profile.html" method="GET">
+              <div class="form-group">
+                <label for="tamu-email">Email</label>
+                <input type="email" id="tamu-email" name="tamu-email" placeholder="Masukkan alamat email" required>
+              </div>
+              <div class="form-group">
+                <label for="tamu-password">Password</label>
+                <input type="password" id="tamu-password" name="tamu-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="tamu-remember"> Ingat saya
+                </label>
+                <a href="#" class="forgot-link">Lupa password?</a>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+            </form>
+            <div class="login-divider">atau</div>
+            <p class="login-note">Masuk juga tersedia melalui akun Google atau Facebook</p>
+          </div>
+
+          <!-- Tab Content: Internal -->
+          <div class="tab-content content-internal">
+            <span class="role-badge role-badge--internal">Akses Internal</span>
+            <form action="profile.html" method="GET">
+              <div class="form-group">
+                <label for="internal-id">ID Karyawan</label>
+                <input type="text" id="internal-id" name="internal-id" placeholder="Masukkan ID karyawan" required>
+              </div>
+              <div class="form-group">
+                <label for="internal-password">Password</label>
+                <input type="password" id="internal-password" name="internal-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="internal-remember"> Ingat saya
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Staff</button>
+            </form>
+            <p class="login-note">Khusus untuk karyawan dan staf operasional</p>
+          </div>
+
+          <!-- Login Footer -->
+          <div class="login-footer">
+            <p>Belum punya akun? <a href="profile.html">Daftar sekarang</a></p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER (Simplified)
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+            <div class="logo-icon">D</div>
+            <div class="logo-text">Dark<span>Palace</span></div>
+          </a>
+          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Kami menghadirkan pengalaman menginap premium dengan layanan berkelas dunia untuk setiap perjalanan Anda.</p>
+        </div>
+
+        <!-- Navigasi Column -->
+        <div class="footer-column">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Kontak Column -->
+        <div class="footer-column">
+          <h4>Kontak</h4>
+          <ul>
+            <li>Jl. Sudirman No. 123, Jakarta Selatan 12190</li>
+            <li><a href="tel:+62211234567">+62 21 1234 567</a></li>
+            <li><a href="mailto:info@DarkPalace.id">info@DarkPalace.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2025 DarkPalace. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
