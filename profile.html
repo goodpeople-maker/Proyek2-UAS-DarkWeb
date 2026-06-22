@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard profil pengguna DarkPalace - Kelola reservasi, lihat riwayat pemesanan, dan kelola akun Anda.">
+  <meta name="keywords" content="profil pengguna, dashboard, reservasi saya, riwayat pemesanan, DarkPalace">
+  <meta name="author" content="DarkPalace">
+  <title>Dashboard Saya - DarkPalace</title>
+  <link rel="stylesheet" href="style (1).css">
+</head>
+<body>
+
+  <!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+          <div class="logo-icon">D</div>
+          <div class="logo-text">Dark<span>Palace</span></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="profile.html" class="btn btn-primary btn-sm">Profil</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- ============================================
+         PAGE HERO SECTION
+         ============================================ -->
+    <section class="page-hero" aria-label="Halaman Profil">
+      <div class="container">
+        <div class="page-hero-content">
+
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Profil</span>
+          </nav>
+
+          <h1>Dashboard Saya</h1>
+          <p>Kelola reservasi, lihat riwayat pemesanan, dan atur akun Anda</p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         PROFILE LAYOUT
+         ============================================ -->
+    <section aria-label="Profil pengguna">
+      <div class="container">
+        <div class="profile-layout">
+
+          <!-- ========================
+               PROFILE SIDEBAR
+               ======================== -->
+          <aside class="profile-sidebar" aria-label="Menu profil">
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+              <div class="profile-avatar" aria-hidden="true">AR</div>
+              <h3>Andi Rahmat</h3>
+              <p class="profile-email">andi.rahmat@email.com</p>
+              <span class="profile-role">Member Gold</span>
+            </div>
+
+            <!-- Profile Navigation -->
+            <nav class="profile-nav" aria-label="Menu profil pengguna">
+              <ul>
+                <li><a href="#dashboard" class="active" aria-current="page">Dashboard</a></li>
+                <li><a href="reservation.html">Reservasi Saya</a></li>
+                <li><a href="hotels.html">Favorit</a></li>
+                <li><a href="#">Pengaturan</a></li>
+                <li><a href="login.html">Keluar</a></li>
+              </ul>
+            </nav>
+
+          </aside>
+
+          <!-- ========================
+               PROFILE MAIN
+               ======================== -->
+          <div class="profile-main" id="dashboard">
+
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+              <div>
+                <h2>Selamat Datang, Andi!</h2>
+                <p>Kelola reservasi dan pantau aktivitas pemesanan Anda</p>
+              </div>
+              <a href="reservation.html" class="btn btn-primary">Buat Reservasi Baru</a>
+            </div>
+
+            <!-- ============================================
+                 ENHANCED DASHBOARD STATS
+                 ============================================ -->
+            <div class="dashboard-stats">
+
+              <!-- Stat: Total Reservasi -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--booking" aria-hidden="true">&#9745;</div>
+                <div class="stat-info">
+                  <span class="stat-value">5</span>
+                  <span class="stat-label">Total Reservasi</span>
+                </div>
+              </a>
+
+              <!-- Stat: Dikonfirmasi -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--upcoming" aria-hidden="true">&#9200;</div>
+                <div class="stat-info">
+                  <span class="stat-value">1</span>
+                  <span class="stat-label">Dikonfirmasi</span>
+                </div>
+              </a>
+
+              <!-- Stat: Selesai -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--completed" aria-hidden="true">&#10003;</div>
+                <div class="stat-info">
+                  <span class="stat-value">3</span>
+                  <span class="stat-label">Selesai</span>
+                </div>
+              </a>
+
+              <!-- Stat: Dibatalkan -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--cancelled" aria-hidden="true">&#10007;</div>
+                <div class="stat-info">
+                  <span class="stat-value">1</span>
+                  <span class="stat-label">Dibatalkan</span>
+                </div>
+              </a>
+
+            </div>
+
+            <!-- ============================================
+                 ENHANCED BOOKING HISTORY - DETAIL CARDS
+                 ============================================ -->
+            <section class="booking-history" id="booking-history" aria-label="Riwayat reservasi">
+              <div class="booking-history-header">
+                <h3>Riwayat Reservasi</h3>
+                <a href="reservation.html">Lihat Semua</a>
+              </div>
+
+              <div class="booking-cards">
+
+                <!-- Booking Card 1: Villa Ayana Bali - Dikonfirmasi -->
+                <article class="booking-detail-card status-confirmed">
+                  <div class="booking-detail-card-header">
+                    <div class="booking-detail-card-id">
+                      <h4>Villa Ayana Bali</h4>
+                      <span class="booking-code">RSV-20260617-AXK</span>
+                    </div>
+                    <span class="status status--confirmed">Dikonfirmasi</span>
+                  </div>
+                  <div class="booking-detail-card-body">
+                    <div class="booking-detail-info">
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tipe Kamar:</span>
+                        <span class="detail-value">Pool Villa</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-in:</span>
+                        <span class="detail-value">15 Juni 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-out:</span>
+                        <span class="detail-value">18 Juni 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Durasi:</span>
+                        <span class="detail-value">3 Malam</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tamu:</span>
+                        <span class="detail-value">2 Dewasa, 1 Anak</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Kamar:</span>
+                        <span class="detail-value">1 Kamar</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Pembayaran:</span>
+                        <span class="detail-value">Transfer Bank</span>
+                      </div>
+                      <div class="booking-detail-row booking-detail-row--total">
+                        <span class="detail-label">Total:</span>
+                        <span class="detail-value">Rp 8.268.000</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="booking-detail-card-actions">
+                    <a href="hotel-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                    <a href="confirmation.html" class="btn btn-primary btn-sm">Bukti Reservasi</a>
+                  </div>
+                </article>
+
+                <!-- Booking Card 2: Grand Mercure Jakarta - Selesai -->
+                <article class="booking-detail-card status-completed">
+                  <div class="booking-detail-card-header">
+                    <div class="booking-detail-card-id">
+                      <h4>Grand Mercure Jakarta</h4>
+                      <span class="booking-code">RSV-20260515-BWN</span>
+                    </div>
+                    <span class="status status--completed">Selesai</span>
+                  </div>
+                  <div class="booking-detail-card-body">
+                    <div class="booking-detail-info">
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tipe Kamar:</span>
+                        <span class="detail-value">Deluxe Room</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-in:</span>
+                        <span class="detail-value">20 Mei 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-out:</span>
+                        <span class="detail-value">22 Mei 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Durasi:</span>
+                        <span class="detail-value">2 Malam</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tamu:</span>
+                        <span class="detail-value">1 Dewasa, 0 Anak</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Kamar:</span>
+                        <span class="detail-value">1 Kamar</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Pembayaran:</span>
+                        <span class="detail-value">Kartu Kredit</span>
+                      </div>
+                      <div class="booking-detail-row booking-detail-row--total">
+                        <span class="detail-label">Total:</span>
+                        <span class="detail-value">Rp 3.600.000</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="booking-detail-card-actions">
+                    <a href="#" class="btn btn-outline btn-sm">Beri Rating</a>
+                    <a href="reservation.html" class="btn btn-primary btn-sm">Pesan Lagi</a>
+                  </div>
+                </article>
+
+                <!-- Booking Card 3: The Ritz-Carlton Bali - Selesai -->
+                <article class="booking-detail-card status-completed">
+                  <div class="booking-detail-card-header">
+                    <div class="booking-detail-card-id">
+                      <h4>The Ritz-Carlton Bali</h4>
+                      <span class="booking-code">RSV-20260410-CRK</span>
+                    </div>
+                    <span class="status status--completed">Selesai</span>
+                  </div>
+                  <div class="booking-detail-card-body">
+                    <div class="booking-detail-info">
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tipe Kamar:</span>
+                        <span class="detail-value">Suite Premium</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-in:</span>
+                        <span class="detail-value">10 April 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-out:</span>
+                        <span class="detail-value">14 April 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Durasi:</span>
+                        <span class="detail-value">4 Malam</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tamu:</span>
+                        <span class="detail-value">2 Dewasa, 2 Anak</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Kamar:</span>
+                        <span class="detail-value">1 Kamar</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Pembayaran:</span>
+                        <span class="detail-value">E-Wallet</span>
+                      </div>
+                      <div class="booking-detail-row booking-detail-row--total">
+                        <span class="detail-label">Total:</span>
+                        <span class="detail-value">Rp 20.800.000</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="booking-detail-card-actions">
+                    <a href="#" class="btn btn-outline btn-sm">Beri Rating</a>
+                    <a href="reservation.html" class="btn btn-primary btn-sm">Pesan Lagi</a>
+                  </div>
+                </article>
+
+                <!-- Booking Card 4: Plataran Komodo - Dibatalkan -->
+                <article class="booking-detail-card status-cancelled">
+                  <div class="booking-detail-card-header">
+                    <div class="booking-detail-card-id">
+                      <h4>Plataran Komodo</h4>
+                      <span class="booking-code">RSV-20260320-DTM</span>
+                    </div>
+                    <span class="status status--cancelled">Dibatalkan</span>
+                  </div>
+                  <div class="booking-detail-card-body">
+                    <div class="booking-detail-info">
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tipe Kamar:</span>
+                        <span class="detail-value">Deluxe Room</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-in:</span>
+                        <span class="detail-value">20 Maret 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-out:</span>
+                        <span class="detail-value">23 Maret 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Durasi:</span>
+                        <span class="detail-value">3 Malam</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tamu:</span>
+                        <span class="detail-value">2 Dewasa, 0 Anak</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Kamar:</span>
+                        <span class="detail-value">1 Kamar</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Pembayaran:</span>
+                        <span class="detail-value">Dibatalkan</span>
+                      </div>
+                      <div class="booking-detail-row booking-detail-row--total">
+                        <span class="detail-label">Total:</span>
+                        <span class="detail-value">Rp 0</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="booking-detail-card-actions">
+                    <a href="reservation.html" class="btn btn-outline btn-sm">Pesan Ulang</a>
+                  </div>
+                </article>
+
+                <!-- Booking Card 5: Amanjiwo Borobudur - Selesai -->
+                <article class="booking-detail-card status-completed">
+                  <div class="booking-detail-card-header">
+                    <div class="booking-detail-card-id">
+                      <h4>Amanjiwo Borobudur</h4>
+                      <span class="booking-code">RSV-20260205-EMN</span>
+                    </div>
+                    <span class="status status--completed">Selesai</span>
+                  </div>
+                  <div class="booking-detail-card-body">
+                    <div class="booking-detail-info">
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tipe Kamar:</span>
+                        <span class="detail-value">Pool Villa</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-in:</span>
+                        <span class="detail-value">5 Februari 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Check-out:</span>
+                        <span class="detail-value">8 Februari 2026</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Durasi:</span>
+                        <span class="detail-value">3 Malam</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Tamu:</span>
+                        <span class="detail-value">2 Dewasa, 0 Anak</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Kamar:</span>
+                        <span class="detail-value">1 Kamar</span>
+                      </div>
+                      <div class="booking-detail-row">
+                        <span class="detail-label">Pembayaran:</span>
+                        <span class="detail-value">Kartu Kredit</span>
+                      </div>
+                      <div class="booking-detail-row booking-detail-row--total">
+                        <span class="detail-label">Total:</span>
+                        <span class="detail-value">Rp 25.500.000</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="booking-detail-card-actions">
+                    <a href="#" class="btn btn-outline btn-sm">Beri Rating</a>
+                    <a href="reservation.html" class="btn btn-primary btn-sm">Pesan Lagi</a>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ============================================
+                 FORM INPUT HISTORY
+                 Menampilkan list hasil inputan form pengguna
+                 (field per field, bukan langsung hasil)
+                 ============================================ -->
+            <section class="submission-history" aria-label="Riwayat input formulir">
+              <div class="submission-history-header">
+                <h3>Riwayat Input Formulir</h3>
+                <span class="text-muted">5 formulir tersimpan</span>
+              </div>
+
+              <!-- ================================
+                   SUBMISSION 1: Villa Ayana Bali
+                   ================================ -->
+              <article class="submission-item">
+                <div class="submission-item-header">
+                  <h4>Form Reservasi #1 &mdash; Villa Ayana Bali</h4>
+                  <div class="submission-meta">
+                    <span class="submission-item-date">17 Juni 2026, 14:30 WITA</span>
+                    <span class="status status--confirmed">Terkirim</span>
+                  </div>
+                </div>
+
+                <!-- Step 1: Data Pemesan -->
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Data Pemesan</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Depan</span>
+                      <span class="input-field-value">Andi</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Belakang</span>
+                      <span class="input-field-value">Rahmat</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Email</span>
+                      <span class="input-field-value">andi.rahmat@email.com</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nomor Telepon</span>
+                      <span class="input-field-value">+62 812 3456 7890</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Negara</span>
+                      <span class="input-field-value">Indonesia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2: Detail Menginap -->
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Detail Menginap</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-in</span>
+                      <span class="input-field-value">2026-06-15</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-out</span>
+                      <span class="input-field-value">2026-06-18</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Tamu Dewasa</span>
+                      <span class="input-field-value">2</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Anak</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Kamar</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tipe Kamar</span>
+                      <span class="input-field-value">Pool Villa</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Permintaan Khusus</span>
+                      <span class="input-field-value">Kamar dengan pemandangan laut, jika tersedia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Metode Pembayaran -->
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Metode Pembayaran</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Metode Pembayaran</span>
+                      <span class="input-field-value">Transfer Bank</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Kode Promo</span>
+                      <span class="input-field-value">BALI40</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="submission-item-actions">
+                  <a href="confirmation.html" class="btn btn-outline btn-sm">Lihat Bukti</a>
+                  <a href="reservation.html" class="btn btn-ghost btn-sm">Isi Ulang Form</a>
+                </div>
+              </article>
+
+              <!-- ================================
+                   SUBMISSION 2: Grand Mercure Jakarta
+                   ================================ -->
+              <article class="submission-item">
+                <div class="submission-item-header">
+                  <h4>Form Reservasi #2 &mdash; Grand Mercure Jakarta</h4>
+                  <div class="submission-meta">
+                    <span class="submission-item-date">15 Mei 2026, 09:15 WIB</span>
+                    <span class="status status--completed">Diproses</span>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Data Pemesan</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Depan</span>
+                      <span class="input-field-value">Andi</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Belakang</span>
+                      <span class="input-field-value">Rahmat</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Email</span>
+                      <span class="input-field-value">andi.rahmat@email.com</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nomor Telepon</span>
+                      <span class="input-field-value">+62 812 3456 7890</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Negara</span>
+                      <span class="input-field-value">Indonesia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Detail Menginap</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-in</span>
+                      <span class="input-field-value">2026-05-20</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-out</span>
+                      <span class="input-field-value">2026-05-22</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Tamu Dewasa</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Anak</span>
+                      <span class="input-field-value">0</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Kamar</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tipe Kamar</span>
+                      <span class="input-field-value">Deluxe Room</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Permintaan Khusus</span>
+                      <span class="input-field-value">&mdash;</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Metode Pembayaran</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Metode Pembayaran</span>
+                      <span class="input-field-value">Kartu Kredit</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Kode Promo</span>
+                      <span class="input-field-value">&mdash;</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="submission-item-actions">
+                  <a href="confirmation.html" class="btn btn-outline btn-sm">Lihat Bukti</a>
+                  <a href="reservation.html" class="btn btn-ghost btn-sm">Isi Ulang Form</a>
+                </div>
+              </article>
+
+              <!-- ================================
+                   SUBMISSION 3: The Ritz-Carlton Bali
+                   ================================ -->
+              <article class="submission-item">
+                <div class="submission-item-header">
+                  <h4>Form Reservasi #3 &mdash; The Ritz-Carlton Bali</h4>
+                  <div class="submission-meta">
+                    <span class="submission-item-date">8 April 2026, 11:45 WITA</span>
+                    <span class="status status--completed">Diproses</span>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Data Pemesan</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Depan</span>
+                      <span class="input-field-value">Andi</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Belakang</span>
+                      <span class="input-field-value">Rahmat</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Email</span>
+                      <span class="input-field-value">andi.rahmat@email.com</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nomor Telepon</span>
+                      <span class="input-field-value">+62 812 3456 7890</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Negara</span>
+                      <span class="input-field-value">Indonesia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Detail Menginap</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-in</span>
+                      <span class="input-field-value">2026-04-10</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-out</span>
+                      <span class="input-field-value">2026-04-14</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Tamu Dewasa</span>
+                      <span class="input-field-value">2</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Anak</span>
+                      <span class="input-field-value">2</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Kamar</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tipe Kamar</span>
+                      <span class="input-field-value">Suite Premium</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Permintaan Khusus</span>
+                      <span class="input-field-value">Extra bed untuk anak, late check-out jika memungkinkan</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Metode Pembayaran</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Metode Pembayaran</span>
+                      <span class="input-field-value">E-Wallet</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Kode Promo</span>
+                      <span class="input-field-value">SUMMER35</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="submission-item-actions">
+                  <a href="confirmation.html" class="btn btn-outline btn-sm">Lihat Bukti</a>
+                  <a href="reservation.html" class="btn btn-ghost btn-sm">Isi Ulang Form</a>
+                </div>
+              </article>
+
+              <!-- ================================
+                   SUBMISSION 4: Plataran Komodo (Dibatalkan)
+                   ================================ -->
+              <article class="submission-item submission-item--cancelled">
+                <div class="submission-item-header">
+                  <h4>Form Reservasi #4 &mdash; Plataran Komodo</h4>
+                  <div class="submission-meta">
+                    <span class="submission-item-date">20 Maret 2026, 16:00 WITA</span>
+                    <span class="status status--cancelled">Dibatalkan</span>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Data Pemesan</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Depan</span>
+                      <span class="input-field-value">Andi</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Belakang</span>
+                      <span class="input-field-value">Rahmat</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Email</span>
+                      <span class="input-field-value">andi.rahmat@email.com</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nomor Telepon</span>
+                      <span class="input-field-value">+62 812 3456 7890</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Negara</span>
+                      <span class="input-field-value">Indonesia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Detail Menginap</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-in</span>
+                      <span class="input-field-value">2026-03-20</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-out</span>
+                      <span class="input-field-value">2026-03-23</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Tamu Dewasa</span>
+                      <span class="input-field-value">2</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Anak</span>
+                      <span class="input-field-value">0</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Kamar</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tipe Kamar</span>
+                      <span class="input-field-value">Deluxe Room</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Permintaan Khusus</span>
+                      <span class="input-field-value">Pikap bandara Labuan Bajo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Metode Pembayaran</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Metode Pembayaran</span>
+                      <span class="input-field-value">Bayar di Hotel</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Kode Promo</span>
+                      <span class="input-field-value">&mdash;</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="submission-item-actions">
+                  <a href="reservation.html" class="btn btn-primary btn-sm">Isi Ulang Form</a>
+                </div>
+              </article>
+
+              <!-- ================================
+                   SUBMISSION 5: Amanjiwo Borobudur
+                   ================================ -->
+              <article class="submission-item">
+                <div class="submission-item-header">
+                  <h4>Form Reservasi #5 &mdash; Amanjiwo Borobudur</h4>
+                  <div class="submission-meta">
+                    <span class="submission-item-date">5 Februari 2026, 08:20 WIB</span>
+                    <span class="status status--completed">Diproses</span>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Data Pemesan</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Depan</span>
+                      <span class="input-field-value">Andi</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nama Belakang</span>
+                      <span class="input-field-value">Rahmat</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Email</span>
+                      <span class="input-field-value">andi.rahmat@email.com</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Nomor Telepon</span>
+                      <span class="input-field-value">+62 812 3456 7890</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Negara</span>
+                      <span class="input-field-value">Indonesia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Detail Menginap</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-in</span>
+                      <span class="input-field-value">2026-02-05</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tanggal Check-out</span>
+                      <span class="input-field-value">2026-02-08</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Tamu Dewasa</span>
+                      <span class="input-field-value">2</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Anak</span>
+                      <span class="input-field-value">0</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Jumlah Kamar</span>
+                      <span class="input-field-value">1</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Tipe Kamar</span>
+                      <span class="input-field-value">Pool Villa</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Permintaan Khusus</span>
+                      <span class="input-field-value">Surprise dinner untuk anniversary, bunga di kamar</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-input-group">
+                  <h5 class="form-input-group-title">Metode Pembayaran</h5>
+                  <div class="form-input-list">
+                    <div class="form-input-row">
+                      <span class="input-field-name">Metode Pembayaran</span>
+                      <span class="input-field-value">Kartu Kredit</span>
+                    </div>
+                    <div class="form-input-row">
+                      <span class="input-field-name">Kode Promo</span>
+                      <span class="input-field-value">HONEY25</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="submission-item-actions">
+                  <a href="confirmation.html" class="btn btn-outline btn-sm">Lihat Bukti</a>
+                  <a href="reservation.html" class="btn btn-ghost btn-sm">Isi Ulang Form</a>
+                </div>
+              </article>
+
+            </section>
+
+            <!-- ============================================
+                 QUICK ACTIONS
+                 ============================================ -->
+            <section class="quick-actions" aria-label="Aksi cepat">
+              <div class="quick-actions-header">
+                <h3>Aksi Cepat</h3>
+              </div>
+              <div class="quick-actions-grid">
+
+                <a href="hotels.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9734;</div>
+                  <h4>Jelajahi Hotel</h4>
+                  <p>Temukan penginapan baru</p>
+                </a>
+
+                <a href="reservation.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9998;</div>
+                  <h4>Buat Reservasi</h4>
+                  <p>Pesan kamar sekarang</p>
+                </a>
+
+                <a href="promo.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9830;</div>
+                  <h4>Lihat Promo</h4>
+                  <p>Penawaran terbaik hari ini</p>
+                </a>
+
+                <a href="contact.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9742;</div>
+                  <h4>Hubungi Kami</h4>
+                  <p>Butuh bantuan?</p>
+                </a>
+
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+            <div class="logo-icon">D</div>
+            <div class="logo-text">Dark<span>Palace</span></div>
+          </a>
+          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Kami menghadirkan pengalaman menginap premium dengan layanan berkelas dunia untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Twitter">t</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">yt</a>
+          </div>
+        </div>
+
+        <!-- Navigasi Column -->
+        <div class="footer-column">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Layanan Column -->
+        <div class="footer-column">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel</a></li>
+            <li><a href="hotels.html">Villa</a></li>
+            <li><a href="hotels.html">Reservasi</a></li>
+            <li><a href="promo.html">Promo</a></li>
+          </ul>
+        </div>
+
+        <!-- Kontak Column -->
+        <div class="footer-column">
+          <h4>Kontak</h4>
+          <ul>
+            <li>Jl. Sudirman No. 123, Jakarta Selatan 12190</li>
+            <li><a href="tel:+62211234567">+62 21 1234 567</a></li>
+            <li><a href="mailto:info@DarkPalace.id">info@DarkPalace.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2025 DarkPalace. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
