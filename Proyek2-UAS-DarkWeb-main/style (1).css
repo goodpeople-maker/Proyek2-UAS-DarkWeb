@@ -572,7 +572,7 @@ h6 {
   cursor: pointer;
   text-align: center;
   white-space: nowrap;
-  
+  width: 100%;
 }
 
 .btn-primary {
@@ -3128,6 +3128,7 @@ h6 {
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: var(--space-2xl);
   padding: var(--space-3xl) 0;
+  text-align:center;
 }
 
 .footer-brand .logo {
@@ -3203,6 +3204,8 @@ h6 {
   border-top: 1px solid rgba(30, 58, 95, 0.3);
   font-size: var(--fs-xs);
   color: var(--color-muted);
+  flex-direction:column;
+  gap:20px;
 }
 
 .footer-bottom a {

@@ -123,7 +123,7 @@
                RESERVATION FORM (Left Column)
                ======================== -->
           <div class="reservation-form">
-            <form action="confirmation.html" method="GET">
+            <form id="reservationForm" action="confirmation.html" method="GET">
 
               <!-- Step 1: Data Pemesan -->
               <div class="form-section">
@@ -393,11 +393,8 @@
               <!-- Total -->
               <div class="order-item total">
                 <span>Total</span>
-                <span>Rp 23.634.000</span>
+                <span id="grandTotal">Rp 0</span>
               </div>
-
-              <!-- Confirm Button in Summary -->
-              <button type="submit" class="btn btn-primary btn-lg" formaction="confirmation.html" style="width: 100%; text-align: center; display: block; margin-top: var(--space-md);">Konfirmasi Reservasi</button>
 
               <!-- Help Link -->
               <p style="margin-top: var(--space-lg); text-align: center; font-size: var(--fs-sm);">
@@ -482,6 +479,6 @@
       </div>
     </div>
   </footer>
-
+<script src="script.js"></script>
 </body>
 </html>
