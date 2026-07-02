@@ -2,6 +2,20 @@
 // Harga kamar
 // =========================
 
+// ================= INTRO =================
+
+window.addEventListener("load", function () {
+
+    const intro = document.getElementById("intro");
+
+    setTimeout(function () {
+
+        intro.style.display = "none";
+
+    }, 4500);
+
+});
+
 const roomPrices = {
     deluxe: 3500000,
     suite: 5200000,
@@ -391,4 +405,44 @@ if (reservation) {
 }
 
 renderAdminConfirmedReservations();
+// ================= HERO AUTO SLIDER =================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".slide");
+
+    if(slides.length === 0) return;
+
+    let current = 0;
+
+    function changeSlide(){
+
+        slides[current].classList.remove("active");
+        slides[current].classList.add("prev");
+
+        current++;
+
+        if(current >= slides.length){
+
+            current = 0;
+
+        }
+
+        slides.forEach((slide,index)=>{
+
+            if(index !== current){
+
+                slide.classList.remove("prev");
+
+            }
+
+        });
+
+        slides[current].classList.add("active");
+
+    }
+
+    setInterval(changeSlide,2000);
+
+});
 
