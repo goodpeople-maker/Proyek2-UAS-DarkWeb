@@ -101,14 +101,26 @@ function saveReservationToFile(data) {
     URL.revokeObjectURL(link.href);
 }
 
-function setTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem(themeStorageKey, theme);
+function updateThemeToggleUI(theme) {
     const toggle = document.getElementById(themeToggleId);
-    if (toggle) {
-        toggle.textContent = theme === "dark" ? "☀️" : "🌙";
-        toggle.setAttribute("aria-label", theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+    if (!toggle) {
+        return;
     }
+
+    const isDark = theme === "dark";
+    toggle.textContent = isDark ? "☀️" : "🌙";
+    toggle.setAttribute("aria-label", isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.setAttribute("title", isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+    toggle.classList.toggle("active", isDark);
+}
+
+function setTheme(theme) {
+    const normalizedTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = normalizedTheme;
+    document.documentElement.style.colorScheme = normalizedTheme;
+    localStorage.setItem(themeStorageKey, normalizedTheme);
+    updateThemeToggleUI(normalizedTheme);
 }
 
 function getInitialTheme() {
@@ -116,6 +128,7 @@ function getInitialTheme() {
     if (saved === "dark" || saved === "light") {
         return saved;
     }
+
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
@@ -129,20 +142,45 @@ function createThemeToggleButton() {
     if (!headerActions || document.getElementById(themeToggleId)) {
         return;
     }
+
     const button = document.createElement("button");
     button.id = themeToggleId;
     button.type = "button";
     button.className = "btn btn-icon btn-theme";
     button.setAttribute("aria-label", "Ganti tema gelap-terang");
+    button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", toggleTheme);
+
     const current = document.documentElement.dataset.theme || getInitialTheme();
     button.textContent = current === "dark" ? "☀️" : "🌙";
-    headerActions.insertBefore(button, headerActions.firstChild);
+
+    if (headerActions.firstChild) {
+        headerActions.insertBefore(button, headerActions.firstChild);
+    } else {
+        headerActions.appendChild(button);
+    }
+
+    updateThemeToggleUI(current);
 }
 
 function initializeTheme() {
     setTheme(getInitialTheme());
     createThemeToggleButton();
+
+    if (window.matchMedia) {
+        const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        const handleSystemThemeChange = function (event) {
+            if (!localStorage.getItem(themeStorageKey)) {
+                setTheme(event.matches ? "dark" : "light");
+            }
+        };
+
+        if (colorSchemeQuery.addEventListener) {
+            colorSchemeQuery.addEventListener("change", handleSystemThemeChange);
+        } else if (colorSchemeQuery.addListener) {
+            colorSchemeQuery.addListener(handleSystemThemeChange);
+        }
+    }
 }
 
 initializeTheme();
