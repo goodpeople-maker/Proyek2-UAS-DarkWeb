@@ -1,21 +1,29 @@
+
+/* INTRO SLIDER */
+
+const introSlides=document.querySelectorAll(".intro-slide");
+let introIndex=0;
+setInterval(()=>{
+introSlides[introIndex].classList.remove("active");
+introIndex++;
+if(introIndex>=introSlides.length){
+introIndex=0;
+}
+introSlides[introIndex].classList.add("active");
+},3000);
+/* HILANGKAN INTRO */
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+document.getElementById("intro").style.opacity="0";
+document.getElementById("intro").style.transition="1s";
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+},1000);
+},5000);
 // =========================
 // Harga kamar
 // =========================
-
-// ================= INTRO =================
-
-window.addEventListener("load", function () {
-
-    const intro = document.getElementById("intro");
-
-    setTimeout(function () {
-
-        intro.style.display = "none";
-
-    }, 4500);
-
 });
-
 const roomPrices = {
     deluxe: 3500000,
     suite: 5200000,
