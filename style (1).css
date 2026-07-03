@@ -3069,7 +3069,7 @@ h6 {
 }
 
 .about-content {
-  display: grid;
+  display: center;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3xl);
   align-items: center;
@@ -3079,12 +3079,14 @@ h6 {
 .about-text h2 {
   font-size: var(--fs-2xl);
   margin-bottom: var(--space-lg);
+  text-align: center;
 }
 
 .about-text p {
   color: var(--color-silver);
   margin-bottom: var(--space-lg);
   line-height: 1.8;
+  text-align: center;
 }
 
 .about-image {
