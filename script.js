@@ -583,3 +583,10 @@ if (diskonEl) {
 renderAdminConfirmedReservations();
 initializeAdminAddForm();
 document.addEventListener("click", handleAdminActionClick);
+
+const checkinInput = document.getElementById("checkin-admin");
+const checkoutInput = document.getElementById("checkout-admin");
+
+checkinInput.addEventListener("change", function () {
+    checkoutInput.min = this.value;
+});
