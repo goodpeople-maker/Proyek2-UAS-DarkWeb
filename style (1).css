@@ -3326,7 +3326,7 @@ h6 {
    CONTACT PAGE
    ============================================ */
 .contact-layout {
-  display: grid;
+  display: center;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3xl);
   padding: var(--space-3xl) 0;
