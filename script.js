@@ -362,18 +362,111 @@ function renderAdminConfirmedReservations() {
 
     const rows = reservations.map(function (reservation) {
         return "<article class='admin-reservation-card'>" +
-            "<div class='admin-reservation-row'><strong>Kode:</strong> " + reservation.id + "</div>" +
-            "<div class='admin-reservation-row'><strong>Nama:</strong> " + reservation.nama + "</div>" +
-            "<div class='admin-reservation-row'><strong>Hotel:</strong> " + reservation.hotel + "</div>" +
-            "<div class='admin-reservation-row'><strong>Tipe Kamar:</strong> " + reservation.room + "</div>" +
-            "<div class='admin-reservation-row'><strong>Check-in:</strong> " + reservation.checkIn + "</div>" +
-            "<div class='admin-reservation-row'><strong>Check-out:</strong> " + reservation.checkOut + "</div>" +
-            "<div class='admin-reservation-row'><strong>Total:</strong> " + reservation.total + "</div>" +
-            "<div class='admin-reservation-row'><strong>Status:</strong> " + reservation.status + "</div>" +
-            "<div class='admin-reservation-row'><strong>Terkonfirmasi:</strong> " + formatDateTime(reservation.confirmedAt) + "</div>" +
+            "<div class='admin-reservation-card-header'>" +
+            "<div><strong>" + reservation.id + "</strong></div>" +
+            "<button type='button' class='btn btn-outline btn-sm btn-delete' data-id='" + reservation.id + "'>Hapus</button>" +
+            "</div>" +
+            "<div class='admin-reservation-row'><span><strong>Nama:</strong></span><span>" + reservation.nama + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Hotel:</strong></span><span>" + reservation.hotel + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Tipe Kamar:</strong></span><span>" + reservation.room + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Check-in:</strong></span><span>" + reservation.checkIn + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Check-out:</strong></span><span>" + reservation.checkOut + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Total:</strong></span><span>" + formatCurrency(reservation.total) + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Status:</strong></span><span>" + reservation.status + "</span></div>" +
+            "<div class='admin-reservation-row'><span><strong>Terkonfirmasi:</strong></span><span>" + formatDateTime(reservation.confirmedAt) + "</span></div>" +
             "</article>";
     });
     listEl.innerHTML = rows.join("");
+}
+
+function deleteConfirmedReservation(id) {
+    const storageKey = "confirmedReservations";
+    const updated = getConfirmedReservations().filter(function (reservation) {
+        return reservation.id !== id;
+    });
+    localStorage.setItem(storageKey, JSON.stringify(updated));
+    renderAdminConfirmedReservations();
+}
+
+function handleAdminActionClick(event) {
+    const button = event.target.closest(".btn-delete");
+    if (!button) return;
+
+    const id = button.dataset.id;
+    if (!id) return;
+
+    if (confirm("Yakin ingin menghapus reservasi ini?")) {
+        deleteConfirmedReservation(id);
+    }
+}
+
+function initializeAdminAddForm() {
+    const form = document.getElementById("adminAddReservationForm");
+    const toggle = document.getElementById("admin-add-toggle");
+    const container = document.getElementById("admin-add-form-container");
+    const listEl = document.getElementById("admin-reservations-list");
+
+    if (toggle && container) {
+        toggle.addEventListener("click", function () {
+            container.classList.toggle("hidden");
+            toggle.textContent = container.classList.contains("hidden") ? "Tambah Data Reservasi" : "Tutup Form";
+        });
+    }
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const formData = {
+            nama: document.getElementById("nama-depan-admin").value.trim() + " " + document.getElementById("nama-belakang-admin").value.trim(),
+            email: document.getElementById("email-admin").value.trim(),
+            telepon: document.getElementById("telepon-admin").value.trim(),
+            hotel: document.getElementById("hotel-admin").value.trim() || "Villa Ayana Bali",
+            room: roomLabels[document.getElementById("room-type-admin").value] || "Pool Villa",
+            checkIn: document.getElementById("checkin-admin").value,
+            checkOut: document.getElementById("checkout-admin").value,
+            malam: hitungLamaMenginapFromDates(document.getElementById("checkin-admin").value, document.getElementById("checkout-admin").value),
+            kamar: parseInt(document.getElementById("jumlah-kamar-admin").value, 10) || 1,
+            dewasa: document.getElementById("dewasa-admin").value,
+            anak: document.getElementById("anak-admin").value,
+            hargaPerMalam: roomPrices[document.getElementById("room-type-admin").value] || roomPrices["pool-villa"],
+            subtotal: 0,
+            pajak: 0,
+            diskon: 0,
+            total: 0,
+            metodePembayaran: document.getElementById("pembayaran-admin").value,
+            permintaanKhusus: document.getElementById("permintaan-khusus-admin").value,
+            status: "Dikonfirmasi"
+        };
+
+        if (!formData.nama.trim() || !formData.email || !formData.telepon || !formData.checkIn || !formData.checkOut) {
+            alert("Lengkapi semua data penting terlebih dahulu.");
+            return;
+        }
+
+        if (new Date(formData.checkOut) <= new Date(formData.checkIn)) {
+            alert("Check Out harus setelah Check In.");
+            return;
+        }
+
+        formData.subtotal = formData.hargaPerMalam * formData.malam * formData.kamar;
+        formData.pajak = formData.subtotal * 0.11;
+        formData.diskon = formData.subtotal * 0.10;
+        formData.total = formData.subtotal + formData.pajak - formData.diskon;
+
+        saveConfirmedReservation(formData);
+        renderAdminConfirmedReservations();
+        form.reset();
+        container.classList.add("hidden");
+        if (toggle) {
+            toggle.textContent = "Tambah Data Reservasi";
+        }
+
+        if (listEl) {
+            listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    });
 }
 
 function saveRoleLoginData(role, data) {
@@ -480,3 +573,5 @@ if (diskonEl) {
 }
 
 renderAdminConfirmedReservations();
+initializeAdminAddForm();
+document.addEventListener("click", handleAdminActionClick);

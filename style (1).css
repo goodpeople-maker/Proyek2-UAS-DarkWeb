@@ -728,17 +728,116 @@ h6 {
   padding: var(--space-sm) var(--space-md);
 }
 
-.btn-ghost:hover {
-  color: var(--color-gold);
-  border-color: var(--color-gold);
+.hidden {
+  display: none !important;
 }
 
-.btn-lg {
-  padding: var(--space-md) var(--space-2xl);
-  font-size: var(--fs-base);
+.admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-lg);
+}
+
+.admin-add-form-container {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-card);
+  border: 1px solid rgba(30, 58, 95, 0.4);
   border-radius: var(--radius-lg);
 }
 
+.admin-add-form-container.hidden {
+  display: none;
+}
+
+.admin-add-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.admin-add-form .form-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.admin-add-form .form-group-full {
+  grid-column: 1 / -1;
+}
+
+.admin-add-form input,
+.admin-add-form select,
+.admin-add-form textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid rgba(30, 58, 95, 0.25);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-silver);
+}
+
+.admin-add-form label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.admin-add-form .form-actions {
+  grid-column: 1 / -1;
+  margin-top: var(--space-lg);
+  text-align: right;
+}
+
+.admin-reservations-list {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.admin-reservation-card {
+  background: var(--color-card);
+  border: 1px solid rgba(30, 58, 95, 0.4);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.admin-reservation-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.admin-reservation-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.12);
+}
+
+.admin-reservation-row:last-child {
+  border-bottom: none;
+}
+
+.btn-delete {
+  border-color: rgba(231, 76, 60, 0.8);
+  color: rgba(231, 76, 60, 0.95);
+}
+
+.btn-delete:hover {
+  background: rgba(231, 76, 60, 0.08);
+}
+
+.empty-message {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-muted);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px dashed rgba(30, 58, 95, 0.3);
+  border-radius: var(--radius-lg);
+}
 .btn-sm {
   padding: var(--space-xs) var(--space-md);
   font-size: var(--fs-xs);
