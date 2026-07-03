@@ -3539,7 +3539,7 @@ input:focus:valid {
     inset: 0;
     background: rgba(10, 22, 40, 0.98);
     z-index: var(--z-overlay);
-    padding: 14rem 1.5rem 2.5rem;
+    padding: 6rem 1.5rem 2.5rem;
     overflow-y: auto;
   }
 
