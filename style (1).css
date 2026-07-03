@@ -3536,28 +3536,45 @@ input:focus:valid {
   .main-nav {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: rgba(10, 22, 40, 0.98);
     z-index: var(--z-overlay);
-    padding: 80px var(--space-xl) var(--space-xl);
+    padding: 14rem 1.5rem 2.5rem;
+    overflow-y: auto;
   }
 
   .menu-toggle:checked~.main-nav {
-    display: flex;
-    justify-content: center;
+    display: block;
   }
 
   .main-nav ul {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-lg);
+    display: grid;
+    gap: var(--space-sm);
+    padding: 0;
   }
 
   .main-nav a {
-    font-size: var(--fs-lg);
+    display: block;
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--fs-base);
+    text-align: left;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-lg);
+    color: var(--color-white);
+    letter-spacing: 0.5px;
+  }
+
+  .main-nav a:hover,
+  .main-nav a.active {
+    color: var(--color-gold);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .main-nav a::after {
+    display: none;
   }
 
   .menu-toggle-label {
