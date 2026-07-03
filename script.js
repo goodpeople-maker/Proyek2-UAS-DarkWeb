@@ -88,32 +88,58 @@ function hitungTotal() {
     return total;
 }
 
+function updateOrderSummary() {
+    if (!document.getElementById("summaryHotel")) return;
+    const hotel = localStorage.getItem("selectedHotel") || "Villa Ayana Bali";
+    const room = getSelectedRoom();
+    const roomName = roomLabels[room];
+    const harga = roomPrices[room]
+    const malam = hitungLamaMenginapFromDates(
+        checkIn.value,
+        checkOut.value
+    );
+    const kamar = parseInt(roomCount.value || 1);
+    const subtotal = harga * malam * kamar;
+    const pajak = subtotal * 0.11;
+    const diskon = subtotal * 0.10;
+    const total = subtotal + pajak - diskon;
+
+    document.getElementById("summaryHotel").textContent = hotel;
+
+    document.getElementById("summaryRoom").textContent = roomName;
+
+    document.getElementById("summaryDate").textContent =
+        checkIn.value + " - " + checkOut.value;
+
+    document.getElementById("summaryNight").textContent =
+        malam + " Malam";
+
+    document.getElementById("summaryPriceText").textContent =
+        `Harga Kamar (${malam} malam × ${kamar} kamar × ${formatCurrency(harga)})`;
+
+    document.getElementById("summaryPrice").textContent =
+        formatCurrency(subtotal);
+
+    document.getElementById("summaryTax").textContent =
+        formatCurrency(pajak);
+
+    document.getElementById("summaryDiscount").textContent =
+        "- " + formatCurrency(diskon);
+
+    document.getElementById("grandTotal").textContent =
+        formatCurrency(total);}
 if (checkIn) {
-    checkIn.addEventListener("change", hitungTotal);
-}
-
+    checkIn.addEventListener("change", hitungTotal);}
+if (checkIn) {
+    checkIn.addEventListener("change", updateOrderSummary);}
 if (checkOut) {
-    checkOut.addEventListener("change", hitungTotal);
-}
-
+    checkOut.addEventListener("change", updateOrderSummary);}
 if (roomCount) {
-    roomCount.addEventListener("change", hitungTotal);
-}
+    roomCount.addEventListener("change", updateOrderSummary);}
+roomType.forEach(function(r){
+    r.addEventListener("change", updateOrderSummary);});
 
-roomType.forEach(function (r) {
-    r.addEventListener("change", hitungTotal);
-});
-
-function saveReservationToFile(data) {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "reservation.json";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(link.href);
-}
+updateOrderSummary();
 
 function updateThemeToggleUI(theme) {
     const toggle = document.getElementById(themeToggleId);
@@ -268,30 +294,53 @@ if (form) {
         }
 
         const total = hitungTotal();
+        const hotelTerpilih =
+            localStorage.getItem("selectedHotel") || "Villa Ayana Bali";
         const selectedRoom = getSelectedRoom();
+        const harga = roomPrices[selectedRoom];
+        const malam = hitungLamaMenginapFromDates(checkIn.value, checkOut.value);
+        const jumlahKamar = parseInt(document.getElementById("jumlah-kamar").value);
+
+        const subtotal = harga * malam * jumlahKamar;
+        const pajak = subtotal * 0.11;
+        const diskon = subtotal * 0.10;
+        const totalBayar = subtotal + pajak - diskon;
+
         const data = {
             nama: nama + " " + belakang,
             email,
             telepon,
-            negara: document.getElementById("negara").value,
-            hotel: "Villa Ayana Bali",
-            room: roomLabels[selectedRoom] || selectedRoom,
-            checkIn: checkIn ? checkIn.value : "",
-            checkOut: checkOut ? checkOut.value : "",
-            malam: hitungLamaMenginapFromDates(checkIn ? checkIn.value : "", checkOut ? checkOut.value : ""),
+
+            hotel: hotelTerpilih,
+
+            room: roomLabels[selectedRoom],
+
+            checkIn: checkIn.value,
+            checkOut: checkOut.value,
+
+            malam: malam,
+
+            kamar: jumlahKamar,
+
             dewasa: document.getElementById("tamu-dewasa").value,
             anak: document.getElementById("jumlah-anak").value,
-            kamar: document.getElementById("jumlah-kamar").value,
-            metodePembayaran: document.querySelector("input[name='metode-pembayaran']:checked")?.value || "",
-            permintaanKhusus: document.getElementById("permintaan-khusus").value.trim(),
-            total: typeof total === "number" ? formatCurrency(total) : "Rp 0"
+
+            hargaPerMalam: harga,
+            subtotal: subtotal,
+            pajak: pajak,
+            diskon: diskon,
+            total: totalBayar,
+
+            metodePembayaran:
+                document.querySelector("input[name='metode-pembayaran']:checked")?.value,
+
+            permintaanKhusus:
+                document.getElementById("permintaan-khusus").value
         };
 
         localStorage.setItem("reservation", JSON.stringify(data));
         saveConfirmedReservation(data);
-        saveReservationToFile(data);
-
-        alert("Reservasi berhasil! Data tersimpan ke file reservation.json");
+        alert("Reservasi berhasil!");
         window.location.href = "confirmation.html";
     });
 }
@@ -401,48 +450,33 @@ if (reservation) {
         const malam = reservation.malam || hitungLamaMenginapFromDates(reservation.checkIn, reservation.checkOut);
         durasiEl.textContent = malam + " Malam";
     }
-    if (totalBayarEl) totalBayarEl.textContent = reservation.total;
+    if (totalBayarEl)
+        totalBayarEl.textContent =
+            formatCurrency(reservation.total);
+}
+
+const hargaKamarEl = document.getElementById("hargaKamar");
+const pajakEl = document.getElementById("pajak");
+const diskonEl = document.getElementById("diskon");
+
+if (hargaKamarEl) {
+    hargaKamarEl.innerHTML =
+        formatCurrency(reservation.subtotal) +
+        "<br><small>(" +
+        reservation.malam +
+        " malam × " +
+        formatCurrency(reservation.hargaPerMalam) +
+        ")</small>";
+}
+
+if (pajakEl) {
+    pajakEl.textContent =
+        formatCurrency(reservation.pajak);
+}
+
+if (diskonEl) {
+    diskonEl.textContent =
+        "- " + formatCurrency(reservation.diskon);
 }
 
 renderAdminConfirmedReservations();
-// ================= HERO AUTO SLIDER =================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const slides = document.querySelectorAll(".slide");
-
-    if(slides.length === 0) return;
-
-    let current = 0;
-
-    function changeSlide(){
-
-        slides[current].classList.remove("active");
-        slides[current].classList.add("prev");
-
-        current++;
-
-        if(current >= slides.length){
-
-            current = 0;
-
-        }
-
-        slides.forEach((slide,index)=>{
-
-            if(index !== current){
-
-                slide.classList.remove("prev");
-
-            }
-
-        });
-
-        slides[current].classList.add("active");
-
-    }
-
-    setInterval(changeSlide,2000);
-
-});
-

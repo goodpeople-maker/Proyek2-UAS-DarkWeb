@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Konfirmasi reservasi berhasil - DarkPalace. Detail pemesanan dan informasi pembayaran Anda.">
+  <meta name="description"
+    content="Konfirmasi reservasi berhasil - DarkPalace. Detail pemesanan dan informasi pembayaran Anda.">
   <meta name="keywords" content="konfirmasi reservasi, booking confirmation, detail pemesanan, DarkPalace">
   <meta name="author" content="DarkPalace">
   <title>Konfirmasi Reservasi - DarkPalace</title>
   <link rel="stylesheet" href="style (1).css">
 </head>
+
 <body>
 
   <!-- ============================================
@@ -91,18 +94,18 @@
             <div class="confirmation-detail-section">
               <h3>Detail Pemesan</h3>
               <div class="confirmation-detail-row">
-                  <span class="label">Nama</span>
-                  <span class="value" id="nama"></span>
+                <span class="label">Nama</span>
+                <span class="value" id="nama"></span>
               </div>
 
               <div class="confirmation-detail-row">
-                  <span class="label">Email</span>
-                  <span class="value" id="emailUser"></span>
+                <span class="label">Email</span>
+                <span class="value" id="emailUser"></span>
               </div>
 
               <div class="confirmation-detail-row">
-                  <span class="label">Telepon</span>
-                  <span class="value" id="teleponUser"></span>
+                <span class="label">Telepon</span>
+                <span class="value" id="teleponUser"></span>
               </div>
             </div>
 
@@ -145,20 +148,19 @@
             </div>
 
             <!-- Detail Pembayaran -->
-            <div class="confirmation-detail-section">
-              <h3>Detail Pembayaran</h3>
-              <div class="confirmation-detail-row">
-                <span class="label">Harga Kamar</span>
-                <span class="value">Rp 7.800.000 <small>(3 malam x Rp 2.600.000)</small></span>
-              </div>
-              <div class="confirmation-detail-row">
-                <span class="label">Pajak &amp; Layanan (11%)</span>
-                <span class="value">Rp 858.000</span>
-              </div>
-              <div class="confirmation-detail-row">
-                <span class="label">Diskon Member (-5%)</span>
-                <span class="value">-Rp 390.000</span>
-              </div>
+            <div class="confirmation-detail-row">
+              <span class="label">Harga Kamar</span>
+              <span class="value" id="hargaKamar"></span>
+            </div>
+
+            <div class="confirmation-detail-row">
+              <span class="label">Pajak &amp; Layanan (11%)</span>
+              <span class="value" id="pajak"></span>
+            </div>
+
+            <div class="confirmation-detail-row">
+              <span class="label">Diskon Member (-5%)</span>
+              <span class="value" id="diskon"></span>
             </div>
 
             <!-- Total Pembayaran -->
@@ -215,25 +217,33 @@
 
           <div class="confirmation-note-item">
             <h4>Waktu Check-in</h4>
-            <p>Check-in tersedia mulai pukul <strong>14:00 WITA</strong>. Check-out paling lambat pukul <strong>12:00 WITA</strong>. Early check-in atau late check-out dapat diminta dengan biaya tambahan, tergantung ketersediaan.</p>
+            <p>Check-in tersedia mulai pukul <strong>14:00 WITA</strong>. Check-out paling lambat pukul <strong>12:00
+                WITA</strong>. Early check-in atau late check-out dapat diminta dengan biaya tambahan, tergantung
+              ketersediaan.</p>
           </div>
 
           <div class="confirmation-note-item">
             <h4>Dokumen yang Dibutuhkan</h4>
-            <p>Harap membawa <strong>KTP/Paspor</strong> asli sesuai nama pemesan, <strong>bukti reservasi</strong> (email konfirmasi atau kode booking), serta <strong>kartu kredit</strong> yang digunakan saat pemesanan untuk verifikasi saat check-in.</p>
+            <p>Harap membawa <strong>KTP/Paspor</strong> asli sesuai nama pemesan, <strong>bukti reservasi</strong>
+              (email konfirmasi atau kode booking), serta <strong>kartu kredit</strong> yang digunakan saat pemesanan
+              untuk verifikasi saat check-in.</p>
           </div>
 
           <div class="confirmation-note-item">
             <h4>Kebijakan Pembatalan</h4>
-            <p>Pembatalan gratis dapat dilakukan hingga <strong>3 hari sebelum tanggal check-in</strong>. Pembatalan dalam kurang dari 3 hari akan dikenakan biaya sebesar 50% dari total reservasi. Tidak hadir (no-show) akan dikenakan biaya penuh.</p>
+            <p>Pembatalan gratis dapat dilakukan hingga <strong>3 hari sebelum tanggal check-in</strong>. Pembatalan
+              dalam kurang dari 3 hari akan dikenakan biaya sebesar 50% dari total reservasi. Tidak hadir (no-show) akan
+              dikenakan biaya penuh.</p>
           </div>
 
           <div class="confirmation-note-item">
             <h4>Pembayaran</h4>
-            <p>Silakan selesaikan pembayaran dalam waktu <strong>24 jam</strong> setelah reservasi dikonfirmasi. Reservasi yang belum dibayarkan akan dibatalkan secara otomatis.</p>
+            <p>Silakan selesaikan pembayaran dalam waktu <strong>24 jam</strong> setelah reservasi dikonfirmasi.
+              Reservasi yang belum dibayarkan akan dibatalkan secara otomatis.</p>
           </div>
 
-          <p class="confirmation-note-contact">Pertanyaan atau bantuan? Silakan <a href="contact.html">hubungi kami</a>. Tim layanan pelanggan kami siap membantu 24/7.</p>
+          <p class="confirmation-note-contact">Pertanyaan atau bantuan? Silakan <a href="contact.html">hubungi kami</a>.
+            Tim layanan pelanggan kami siap membantu 24/7.</p>
         </div>
 
       </div>
@@ -254,7 +264,8 @@
             <div class="logo-icon">D</div>
             <div class="logo-text">Dark<span>Palace</span></div>
           </a>
-          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Kami menghadirkan pengalaman menginap premium dengan layanan berkelas dunia untuk setiap perjalanan Anda.</p>
+          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Kami menghadirkan pengalaman menginap
+            premium dengan layanan berkelas dunia untuk setiap perjalanan Anda.</p>
           <div class="footer-social">
             <a href="#" aria-label="Facebook">f</a>
             <a href="#" aria-label="Twitter">t</a>
@@ -311,6 +322,7 @@
     </div>
   </footer>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>

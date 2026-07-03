@@ -4461,10 +4461,13 @@ input:focus:valid {
    QUICK ACTION CARDS (Profile page)
    ============================================ */
 .quick-actions {
+  margin-top: var(--space-xl);
+}
+
+.quick-actions-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-lg);
-  margin-top: var(--space-xl);
 }
 
 .quick-action-card {
@@ -4531,7 +4534,7 @@ input:focus:valid {
 
 /* Responsive for quick actions */
 @media (max-width: 768px) {
-  .quick-actions {
+  .quick-actions-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
