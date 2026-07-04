@@ -587,6 +587,32 @@ document.addEventListener("click", handleAdminActionClick);
 const checkinInput = document.getElementById("checkin-admin");
 const checkoutInput = document.getElementById("checkout-admin");
 
-checkinInput.addEventListener("change", function () {
-    checkoutInput.min = this.value;
+if (checkinInput && checkoutInput) {
+    checkinInput.addEventListener("change", function () {
+        checkoutInput.min = this.value;
+    });
+}
+document.addEventListener("DOMContentLoaded", () => {
+
+    const slides = document.querySelectorAll(".hero-slider .slide");
+
+    let current = 0;
+
+    slides[current].classList.add("active");
+
+    setInterval(() => {
+
+        const next = (current + 1) % slides.length;
+
+        slides[current].classList.add("prev");
+        slides[next].classList.add("active");
+
+        setTimeout(() => {
+            slides[current].classList.remove("active");
+            slides[current].classList.remove("prev");
+            current = next;
+        },1000);
+
+    },4000);
+
 });
