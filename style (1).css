@@ -60,7 +60,7 @@ top:50%;
 left:50%;
 transform:translate(-50%,-50%);
 text-align:center;
-color:#fff;
+color:var(--color-white);
 width:80%;
 z-index:10;
 animation:introFade 2s;
@@ -78,7 +78,7 @@ margin-bottom:35px;
 }
 
 .intro-content span{
-color:#d4af37;
+color:var(--color-gold);
 font-weight:bold;
 }
 
@@ -145,30 +145,23 @@ transform:rotate(360deg);
   --color-secondary-light: #f2e7db;
 
   /* Accent */
-  --color-gold: #4d97d1;
-  --color-gold-light: #9cf9df;
-  --color-gold-dark: #002677;
+  --color-gold: #265d83;
+  --color-gold-light: #28648c;
+  --color-gold-dark: #244f70;
+  --color-on-accent: #ffffff;
 
   /* Support */
-  --color-green: #6aa989;
-  --color-yellow: #fad262;
-  --color-danger: #ff7676;
-  --color-info: #5b90b8;
+  --color-green: #285f48;
+  --color-yellow: #76520d;
+  --color-danger: #963b3b;
+  --color-info: #2f6688;
 
   /* Neutral */
-<<<<<<< HEAD
-  --color-white: #FFFFFF;
+  --color-white: #ffffff;
   --color-cream: #243746;
   --color-silver: #243746;
-  --color-muted: #617281;
-  --color-border: #C4D3DA;
-=======
-  --color-white: #ffffff;
-  --color-cream: #a97629;
-  --color-silver: #243447;
-  --color-muted: #012348dd;
+  --color-muted: #4f6272;
   --color-border: #d9e2ea;
->>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
 
   /* Cards */
   --color-card: #c9f7e4;
@@ -177,17 +170,10 @@ transform:rotate(360deg);
   --color-surface: #f4d7d7;
 
   /* Status */
-<<<<<<< HEAD
-  --color-success: #2F795D;
-  --color-warning: #8A6413;
-  --color-danger: #A84A4A;
+  --color-success: #285F48;
+  --color-warning: #76520D;
+  --color-danger: #963B3B;
   --color-info: #2F6688;
-=======
-  --color-success: #5fa985;
-  --color-warning: #c99648;
-  --color-danger: #b85d63;
-  --color-info: #4d84ae;
->>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
 
   /* Typography */
   --font-heading: 'Georgia', 'Times New Roman', 'Palatino', serif;
@@ -247,30 +233,31 @@ transform:rotate(360deg);
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-primary: #3b72ca;
-  --color-primary-light: #b0d0ff;
-  --color-secondary: #12a88f;
-  --color-secondary-light: #2bc1c1;
-  --color-gold: #2a6caa;
-  --color-gold-light: #c3ddf1;
-  --color-gold-dark: #6b95bf;
-  --color-green: #6cb28c;
-  --color-yellow: #e2b15e;
-  --color-danger: #d08080;
-  --color-info: #8fce7a;
-  --color-white: #f7dbc7;
-  --color-cream: #182537;
-  --color-silver: #bc850e;
-  --color-muted: #0e0e0e;
-  --color-border: #2f4057;
-  --color-card: #05ddae;
-  --color-card2: #000f27;
-  --color-card-hover: #638ec0;
-  --color-surface: #2c5592;
-  --color-success: #72b593;
-  --color-warning: #d2aa69;
-  --color-danger: #bb6b6b;
-  --color-info: #2181cb;
+  --color-primary: #101b2b;
+  --color-primary-light: #1b2b3d;
+  --color-secondary: #152539;
+  --color-secondary-light: #20354a;
+  --color-gold: #a6d4f2;
+  --color-gold-light: #c2e5fa;
+  --color-gold-dark: #2c5374;
+  --color-on-accent: #152539;
+  --color-green: #7cc5a1;
+  --color-yellow: #e7bd68;
+  --color-danger: #ef9292;
+  --color-info: #8cbce0;
+  --color-white: #ffffff;
+  --color-cream: #e2eaf2;
+  --color-silver: #e2eaf2;
+  --color-muted: #b2c1cf;
+  --color-border: #3c5268;
+  --color-card: #1b2b3d;
+  --color-card2: #21364b;
+  --color-card-hover: #294159;
+  --color-surface: #24394f;
+  --color-success: #7cc5a1;
+  --color-warning: #e7bd68;
+  --color-danger: #ef9292;
+  --color-info: #8cbce0;
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.5);
@@ -281,6 +268,11 @@ transform:rotate(360deg);
 [data-theme="dark"] body {
   background-color: var(--color-secondary);
   background: linear-gradient(145deg, #0b1220 0%, #14233a 45%, #1d3352 100%);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--color-gold-dark);
+  color: var(--color-white);
 }
 
 /* --- Reset & Base --- */
@@ -787,7 +779,7 @@ h6 {
 
 .btn-outline {
   border: 1px solid var(--color-gold);
-  color: var(--color-gold-dark);
+  color: var(--color-gold);
   background: rgba(79, 124, 159, 0.08);
 }
 
@@ -795,6 +787,21 @@ h6 {
   background: var(--color-gold);
   color: var(--color-white);
   transform: translateY(-2px);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--color-gold-dark);
+  color: var(--color-white);
+}
+
+[data-theme="dark"] .btn-outline {
+  color: var(--color-gold);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  background: var(--color-gold-dark);
+  color: var(--color-white);
 }
 
 .btn-ghost {
@@ -898,8 +905,8 @@ h6 {
 }
 
 .btn-delete {
-  border-color: rgba(231, 76, 60, 0.8);
-  color: rgba(231, 76, 60, 0.95);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
 }
 
 .btn-delete:hover {
@@ -935,7 +942,7 @@ h6 {
   padding: 0;
   border: 1px solid var(--color-border);
   background: var(--color-white);
-  color: var(--color-gold-dark);
+  color: var(--color-gold);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1049,7 +1056,7 @@ h6 {
   background: rgba(79, 124, 159, 0.12);
   border: 1px solid rgba(79, 124, 159, 0.25);
   border-radius: var(--radius-xl);
-  color: var(--color-gold-dark);
+  color: var(--color-gold);
   font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -1291,7 +1298,7 @@ h6 {
 }
 
 .hotel-card {
-  background: #bdfffc;
+  background: var(--color-card);
   border: 1px solid rgba(2, 42, 95, 0.705);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1366,7 +1373,7 @@ h6 {
   top: var(--space-md);
   left: var(--space-md);
   padding: var(--space-xs) var(--space-md);
-  background: var(--color-purple);
+  background: var(--color-gold-dark);
   color: var(--color-white);
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -1384,6 +1391,11 @@ h6 {
 .hotel-badge--new {
   background: var(--color-success);
   color: var(--color-white);
+}
+
+[data-theme="dark"] .hotel-badge--promo,
+[data-theme="dark"] .hotel-badge--new {
+  color: var(--color-primary);
 }
 
 /* Favorite icon */
@@ -1443,13 +1455,13 @@ h6 {
 .stars {
   display: flex;
   gap: 2px;
-  color: tomato;
+  color: var(--color-yellow);
   font-size: var(--fs-sm);
 }
 
 .rating-score {
   background: var(--color-gold);
-  color: whitesmoke;
+  color: var(--color-on-accent);
   font-size: var(--fs-xs);
   font-weight: 700;
   padding: 2px 8px;
@@ -1465,8 +1477,8 @@ h6 {
 
 .amenity-tag {
   font-size: var(--fs-xs);
-  color: #243447;
-  background: #EAF4FF;
+  color: var(--color-silver);
+  background: var(--color-card2);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
 }
@@ -1609,7 +1621,7 @@ h6 {
   right: var(--space-lg);
   font-family: var(--font-heading);
   font-size: 4rem;
-  color: rgba(201, 168, 76, 0.15);
+  color: rgba(38, 93, 131, 0.15);
   line-height: 1;
 }
 
@@ -2100,7 +2112,7 @@ h6 {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-md);
-  color: #243447;
+  color: var(--color-silver);
   font-size: var(--fs-sm);
   transition: border-color var(--transition-fast);
 }
@@ -2413,9 +2425,9 @@ h6 {
 .form-group select,
 .form-group textarea {
   width: 100%;
-  background: #DCE7EC;
-  color: #243746;
-  border: 1px solid #C4D3DA;
+  background: var(--color-surface);
+  color: var(--color-silver);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-md);
   font-size: var(--fs-sm);
@@ -2426,7 +2438,7 @@ h6 {
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--color-gold);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+  box-shadow: 0 0 0 3px rgba(47, 111, 159, 0.1);
 }
 
 .form-group input::placeholder,
@@ -2689,14 +2701,14 @@ h6 {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-md) var(--space-lg);
-  color: #243447;
+  color: var(--color-silver);
   font-size: var(--fs-sm);
   transition: all var(--transition-fast);
 }
 
 .login-form .form-group input:focus {
   border-color: var(--color-gold);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+  box-shadow: 0 0 0 3px rgba(47, 111, 159, 0.1);
 }
 
 .login-form .form-group input::placeholder {
@@ -3467,7 +3479,7 @@ h6 {
    FOOTER
    ============================================ */
 .site-footer {
-  background: #9abcd7;
+  background: var(--color-secondary-light);
   border-top: 1px solid rgba(201, 168, 76, 0.1);
   margin-top: var(--space-4xl);
 }
@@ -4599,9 +4611,9 @@ input:focus:valid {
   left: 50%;
   transform: translateX(-50%) translateY(5px);
   padding: var(--space-xs) var(--space-md);
-  background: #EAF1F4;
-  color: #243746;
-  border: 1px solid #C4D3DA;
+  background: var(--color-card);
+  color: var(--color-silver);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: var(--fs-xs);
   white-space: nowrap;
@@ -5045,7 +5057,7 @@ input:focus:valid {
 .booking-code {
   display: inline-block;
   margin-top: var(--space-xs);
-  color: var(--color-gold-dark);
+  color: var(--color-gold);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -5094,7 +5106,7 @@ input:focus:valid {
 }
 
 .booking-detail-row--total .detail-value {
-  color: var(--color-gold-dark);
+  color: var(--color-gold);
   font-size: var(--fs-md);
 }
 
@@ -5300,7 +5312,7 @@ button[hidden] {
   display: inline-block;
   font-size: var(--fs-md);
   font-weight: 600;
-  color: black;
+  color: var(--color-silver);
   padding: var(--space-sm) var(--space-xl);
   border: 1px solid rgba(0, 0, 0, 0.3);
   border-radius: var(--radius-md);
@@ -5371,7 +5383,7 @@ button[hidden] {
   padding: var(--space-sm) var(--space-xl);
   border: 1px solid rgba(0, 0, 0, 0.3);
   border-radius: var(--radius-md);
-  color: black;
+  color: var(--color-silver);
   font-size: var(--fs-sm);
   font-weight: 600;
   transition: all var(--transition-base);
