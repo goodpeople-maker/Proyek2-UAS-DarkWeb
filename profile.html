@@ -139,7 +139,7 @@
               <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
                 <div class="stat-icon stat-icon--booking" aria-hidden="true">&#9745;</div>
                 <div class="stat-info">
-                  <span class="stat-value">5</span>
+                  <span class="stat-value" id="stat-bookings">5</span>
                   <span class="stat-label">Total Reservasi</span>
                 </div>
               </a>
@@ -148,7 +148,7 @@
               <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
                 <div class="stat-icon stat-icon--upcoming" aria-hidden="true">&#9200;</div>
                 <div class="stat-info">
-                  <span class="stat-value">1</span>
+                  <span class="stat-value" id="stat-confirmed">1</span>
                   <span class="stat-label">Dikonfirmasi</span>
                 </div>
               </a>
@@ -157,7 +157,7 @@
               <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
                 <div class="stat-icon stat-icon--completed" aria-hidden="true">&#10003;</div>
                 <div class="stat-info">
-                  <span class="stat-value">3</span>
+                  <span class="stat-value" id="stat-completed">3</span>
                   <span class="stat-label">Selesai</span>
                 </div>
               </a>
@@ -166,7 +166,7 @@
               <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
                 <div class="stat-icon stat-icon--cancelled" aria-hidden="true">&#10007;</div>
                 <div class="stat-info">
-                  <span class="stat-value">1</span>
+                  <span class="stat-value" id="stat-cancelled">1</span>
                   <span class="stat-label">Dibatalkan</span>
                 </div>
               </a>
@@ -181,8 +181,20 @@
                 <h3>Riwayat Reservasi</h3>
                 <a href="reservation.html">Lihat Semua</a>
               </div>
+              <div class="booking-history-controls">
+                <label class="sr-only" for="booking-search">Cari ID transaksi, akomodasi, atau tipe kamar</label>
+                <input type="search" id="booking-search" placeholder="Cari ID transaksi, akomodasi, atau kamar">
+                <label class="sr-only" for="booking-status-filter">Filter status transaksi</label>
+                <select id="booking-status-filter">
+                  <option value="">Semua status</option>
+                  <option value="pending">Menunggu pembayaran</option>
+                  <option value="confirmed">Dikonfirmasi</option>
+                  <option value="completed">Selesai</option>
+                  <option value="cancelled">Dibatalkan</option>
+                </select>
+              </div>
 
-              <div class="booking-cards">
+              <div class="booking-cards" id="booking-cards">
 
                 <!-- Booking Card 1: Villa Ayana Bali - Dikonfirmasi -->
                 <article class="booking-detail-card status-confirmed">
@@ -1030,5 +1042,6 @@
     </div>
   </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

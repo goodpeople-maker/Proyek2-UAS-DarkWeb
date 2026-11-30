@@ -126,6 +126,25 @@
                 </div>
               </div>
 
+              <div class="filter-card">
+                <h3>Pilihan Tamu</h3>
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-popular" name="quick-filter" value="popular">
+                  <label for="filter-popular">Akomodasi populer</label>
+                </div>
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-promo" name="quick-filter" value="promo">
+                  <label for="filter-promo">Sedang promo</label>
+                </div>
+                <label for="filter-budget" class="filter-control-label">Harga maksimal per malam</label>
+                <select id="filter-budget" class="sort-select">
+                  <option value="">Semua harga</option>
+                  <option value="2000000">Hingga Rp 2.000.000</option>
+                  <option value="5000000">Hingga Rp 5.000.000</option>
+                  <option value="7000000">Hingga Rp 7.000.000</option>
+                </select>
+              </div>
+
               <!-- Filter: Bintang -->
               <div class="filter-card">
                 <h3>Bintang</h3>
@@ -192,9 +211,21 @@
             <div class="listing-results">
 
               <!-- Search Results Info Bar -->
-              <div class="search-results-info">
+              <div class="search-results-info" id="listingSummary">
                 <div class="search-query">Menampilkan semua <strong>hotel &amp; villa</strong></div>
-                <div class="results-count">8 hasil ditemukan</div>
+                <div class="results-count" id="listingCount" aria-live="polite">8 hasil ditemukan</div>
+              </div>
+              <div class="listing-controls">
+                <label class="sr-only" for="accommodation-search">Cari nama, lokasi, atau ID akomodasi</label>
+                <input type="search" id="accommodation-search" placeholder="Cari nama, kota, atau ID akomodasi">
+                <label for="listing-sort">Urutkan:</label>
+                <select id="listing-sort" class="sort-select">
+                  <option value="recommended">Rekomendasi</option>
+                  <option value="popular">Paling populer</option>
+                  <option value="promo">Promo</option>
+                  <option value="price-low">Harga termurah</option>
+                  <option value="rating">Rating tertinggi</option>
+                </select>
               </div>
 
               <!-- ============================================
@@ -202,7 +233,7 @@
                    ============================================ -->
 
               <!-- Hotel Card 1: Villa Ayana Bali -->
-              <article class="hotel-list-card type-villa stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-type="villa" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+              <article class="hotel-list-card type-villa stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-001" data-price="3500000" data-popular="true" data-promo="true" data-rating="9.2" data-type="villa" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
                 <div class="hotel-list-card-image">
                   <img src="AYANA Resort and Spa, BALI.jpg" alt="Villa Ayana Bali - Kolam renang infinity dengan pemandangan tebing Jimbaran" loading="lazy" width="600" height="400">
                   <span class="hotel-badge">Populer</span>
@@ -211,6 +242,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Jimbaran, Bali
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-001</span>
                   <h3>Villa Ayana Bali</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 5 bintang">
@@ -237,7 +269,7 @@
               </article>
 
               <!-- Hotel Card 2: Grand Mercure Jakarta -->
-              <article class="hotel-list-card type-hotel stars-4 amen-wifi amen-restaurant amen-parking amen-gym" data-type="hotel" data-stars="4" data-amenities="wifi restaurant parking gym">
+              <article class="hotel-list-card type-hotel stars-4 amen-wifi amen-restaurant amen-parking amen-gym" data-id="AKM-002" data-price="1800000" data-popular="false" data-promo="true" data-rating="8.8" data-type="hotel" data-stars="4" data-amenities="wifi restaurant parking gym">
                 <div class="hotel-list-card-image">
                   <img src="grand mercure jkt.jpg" alt="Grand Mercure Jakarta - Hotel bintang empat di jantung kota Menteng" loading="lazy" width="600" height="400">
                   <span class="hotel-badge hotel-badge--promo">Promo</span>
@@ -246,6 +278,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Menteng, Jakarta
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-002</span>
                   <h3>Grand Mercure Jakarta</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 4 bintang">
@@ -271,7 +304,7 @@
               </article>
 
               <!-- Hotel Card 3: The Ritz-Carlton Bali -->
-              <article class="hotel-list-card type-resort stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-type="resort" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+              <article class="hotel-list-card type-resort stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-003" data-price="5200000" data-popular="true" data-promo="true" data-rating="9.5" data-type="resort" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
                 <div class="hotel-list-card-image">
                   <img src="the ritz carlton bali.jpg" alt="The Ritz-Carlton Bali - Resort mewah di pantai Nusa Dua dengan pemandangan laut" loading="lazy" width="600" height="400">
                   <span class="hotel-badge">Populer</span>
@@ -280,6 +313,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Nusa Dua, Bali
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-003</span>
                   <h3>The Ritz-Carlton Bali</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 5 bintang">
@@ -306,7 +340,7 @@
               </article>
 
               <!-- Hotel Card 4: Hotel Indonesia Kempinski -->
-              <article class="hotel-list-card type-hotel stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-type="hotel" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+              <article class="hotel-list-card type-hotel stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-004" data-price="4100000" data-popular="false" data-promo="true" data-rating="9.1" data-type="hotel" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
                 <div class="hotel-list-card-image">
                   <img src="kempinski jkt.jpg" alt="Hotel Indonesia Kempinski - Hotel bersejarah mewah di Bundaran HI Jakarta" loading="lazy" width="600" height="400">
                   <span class="hotel-badge hotel-badge--new">Baru</span>
@@ -315,6 +349,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Bundaran HI, Jakarta
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-004</span>
                   <h3>Hotel Indonesia Kempinski</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 5 bintang">
@@ -341,7 +376,7 @@
               </article>
 
               <!-- Hotel Card 5: Amanjiwo Borobudur -->
-              <article class="hotel-list-card type-boutique stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking" data-type="boutique" data-stars="5" data-amenities="wifi pool spa restaurant parking">
+              <article class="hotel-list-card type-boutique stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking" data-id="AKM-005" data-price="8500000" data-popular="true" data-promo="true" data-rating="9.8" data-type="boutique" data-stars="5" data-amenities="wifi pool spa restaurant parking">
                 <div class="hotel-list-card-image">
                   <img src="amanjiwo brbdr.jpg" alt="Amanjiwo Borobudur - Resort eksklusif dengan pemandangan Candi Borobudur" loading="lazy" width="600" height="400">
                   <span class="hotel-badge">Populer</span>
@@ -350,6 +385,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Magelang, Jawa Tengah
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-005</span>
                   <h3>Amanjiwo Borobudur</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 5 bintang">
@@ -376,7 +412,7 @@
               </article>
 
               <!-- Hotel Card 6: Plataran Komodo -->
-              <article class="hotel-list-card type-resort stars-4 amen-wifi amen-pool amen-restaurant amen-parking" data-type="resort" data-stars="4" data-amenities="wifi pool restaurant parking">
+              <article class="hotel-list-card type-resort stars-4 amen-wifi amen-pool amen-restaurant amen-parking" data-id="AKM-006" data-price="4700000" data-popular="false" data-promo="true" data-rating="9.3" data-type="resort" data-stars="4" data-amenities="wifi pool restaurant parking">
                 <div class="hotel-list-card-image">
                   <img src="plataran komodo.jpg" alt="Plataran Komodo - Resort eco-luxury di tepi Labuan Bajo dengan pemandangan laut" loading="lazy" width="600" height="400">
                   <span class="hotel-badge hotel-badge--promo">Promo</span>
@@ -385,6 +421,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Labuan Bajo, NTT
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-006</span>
                   <h3>Plataran Komodo</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 4 bintang">
@@ -411,7 +448,7 @@
               </article>
 
               <!-- Hotel Card 7: Alila Villas Uluwatu -->
-              <article class="hotel-list-card type-villa stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-type="villa" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+              <article class="hotel-list-card type-villa stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-007" data-price="6200000" data-popular="true" data-promo="false" data-rating="9.4" data-type="villa" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
                 <div class="hotel-list-card-image">
                   <img src="alila uluwatu.jpg" alt="Alila Villas Uluwatu - Villa mewah di tebing Uluwatu dengan pemandangan samudra" loading="lazy" width="600" height="400">
                   <span class="hotel-badge">Populer</span>
@@ -420,6 +457,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Uluwatu, Bali
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-007</span>
                   <h3>Alila Villas Uluwatu</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 5 bintang">
@@ -446,7 +484,7 @@
               </article>
 
               <!-- Hotel Card 8: Hotel Tugu Malang -->
-              <article class="hotel-list-card type-guesthouse stars-3 amen-wifi amen-restaurant amen-parking" data-type="guesthouse" data-stars="3" data-amenities="wifi restaurant parking">
+              <article class="hotel-list-card type-guesthouse stars-3 amen-wifi amen-restaurant amen-parking" data-id="AKM-008" data-price="1200000" data-popular="false" data-promo="false" data-rating="8.5" data-type="guesthouse" data-stars="3" data-amenities="wifi restaurant parking">
                 <div class="hotel-list-card-image">
                   <img src="tugu malang.jpg" alt="Hotel Tugu Malang - Guest house bersejarah dengan nuansa budaya Jawa Timur" loading="lazy" width="600" height="400">
                   <span class="hotel-badge hotel-badge--economy">Ekonomis</span>
@@ -455,6 +493,7 @@
                   <div class="hotel-card-location">
                     <span aria-hidden="true">&#9906;</span> Malang, Jawa Timur
                   </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-008</span>
                   <h3>Hotel Tugu Malang</h3>
                   <div class="hotel-card-rating">
                     <div class="stars" aria-label="Rating 3 bintang">
@@ -565,5 +604,6 @@
     </div>
   </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

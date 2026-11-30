@@ -75,10 +75,10 @@
           <div class="confirmation-header">
             <div class="confirmation-icon" aria-hidden="true">&#10003;</div>
             <h1>Reservasi Berhasil!</h1>
-            <p>Pemesanan Anda telah dikonfirmasi. Detail reservasi telah dikirim ke email Anda.</p>
+            <p id="confirmationIntro">Pemesanan Anda tersimpan. Selesaikan pembayaran untuk mengonfirmasi reservasi.</p>
             <div class="confirmation-booking-id">
               <span class="label">Kode Booking</span>
-              <span class="value">RSV-20260617-AXK</span>
+              <span class="value" id="confirmationBookingCode">RSV-2026072-AXK</span>
             </div>
           </div>
 
@@ -111,12 +111,11 @@
               <h3>Detail Menginap</h3>
               <div class="confirmation-detail-row">
                 <span class="label">Hotel</span>
-                <span class="label">Hotel</span>
                 <span class="value" id="hotel"></span>
               </div>
               <div class="confirmation-detail-row">
                 <span class="label">Lokasi</span>
-                <span class="value">Jimbaran, Bali</span>
+                <span class="value" id="confirmationLocation">Jimbaran, Bali</span>
               </div>
               <div class="confirmation-detail-row">
                 <span class="label">Tipe Kamar</span>
@@ -132,7 +131,7 @@
               </div>
               <div class="confirmation-detail-row">
                 <span class="label">Durasi</span>
-                <span class="value">3 Malam</span>
+                <span class="value" id="durasiMenginap">0 Malam</span>
               </div>
               <div class="confirmation-detail-row">
                 <span class="label">Jumlah Tamu</span>
@@ -149,15 +148,15 @@
               <h3>Detail Pembayaran</h3>
               <div class="confirmation-detail-row">
                 <span class="label">Harga Kamar</span>
-                <span class="value">Rp 7.800.000 <small>(3 malam x Rp 2.600.000)</small></span>
+                <span class="value" id="confirmationSubtotal">Rp 7.800.000</span>
               </div>
               <div class="confirmation-detail-row">
                 <span class="label">Pajak &amp; Layanan (11%)</span>
-                <span class="value">Rp 858.000</span>
+                <span class="value" id="confirmationTax">Rp 858.000</span>
               </div>
               <div class="confirmation-detail-row">
-                <span class="label">Diskon Member (-5%)</span>
-                <span class="value">-Rp 390.000</span>
+                <span class="label">Diskon Member (-10%)</span>
+                <span class="value" id="confirmationDiscount">-Rp 390.000</span>
               </div>
             </div>
 
@@ -172,7 +171,11 @@
               <h3>Status Pembayaran</h3>
               <div class="confirmation-detail-row">
                 <span class="label">Status</span>
-                <span class="value"><span class="status status--pending">Menunggu Pembayaran</span></span>
+                <span class="value"><span class="status status--pending" id="confirmationPaymentStatus">Menunggu Pembayaran</span></span>
+              </div>
+              <div class="confirmation-detail-row">
+                <span class="label">Metode</span>
+                <span class="value" id="confirmationPaymentMethod">Kartu Kredit</span>
               </div>
             </div>
 
@@ -181,7 +184,7 @@
               <h3>Kode Promo</h3>
               <div class="confirmation-detail-row">
                 <span class="label">Promo</span>
-                <span class="value">&#8212;</span>
+                <span class="value" id="confirmationPromo">&#8212;</span>
               </div>
             </div>
 
@@ -190,9 +193,11 @@
               <h3>Catatan</h3>
               <div class="confirmation-detail-row">
                 <span class="label">Permintaan</span>
-                <span class="value">Permintaan kamar dengan pemandangan laut</span>
+                <span class="value" id="confirmationRequest">&#8212;</span>
               </div>
             </div>
+
+            <p class="payment-demo-note">Pembayaran di halaman demo ini hanya simulasi dan tidak memproses uang sungguhan.</p>
 
           </div>
 
@@ -200,6 +205,7 @@
                CONFIRMATION ACTIONS
                ======================== -->
           <div class="confirmation-actions">
+            <button type="button" class="btn btn-primary" id="payNowButton">Bayar Sekarang</button>
             <a href="profile.html" class="btn btn-primary">Lihat Profil</a>
             <a href="hotels.html" class="btn btn-outline">Reservasi Lagi</a>
             <a href="index.html" class="btn btn-ghost">Kembali ke Beranda</a>

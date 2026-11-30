@@ -75,13 +75,13 @@
             <span aria-hidden="true">/</span>
             <a href="hotels.html">Hotel &amp; Villa</a>
             <span aria-hidden="true">/</span>
-            <a href="hotel-detail.html">Villa Ayana Bali</a>
+            <a href="hotel-detail.html" id="reservationHotelBreadcrumb">Villa Ayana Bali</a>
             <span aria-hidden="true">/</span>
             <span class="current" aria-current="page">Reservasi</span>
           </nav>
 
           <h1>Reservasi</h1>
-          <p>Lengkapi data pemesanan Anda untuk mengkonfirmasi reservasi di Villa Ayana Bali</p>
+          <p>Lengkapi data pemesanan Anda untuk mengkonfirmasi reservasi di <strong id="reservationHotel">Villa Ayana Bali</strong></p>
 
         </div>
       </div>
@@ -93,8 +93,8 @@
     <section aria-label="Informasi pencarian">
       <div class="container">
         <div class="search-results-info">
-          <span class="search-query">Melakukan reservasi untuk <strong>Villa Ayana Bali</strong></span>
-          <span class="results-count">Pool Villa - Rp 7.800.000/malam</span>
+          <span class="search-query">Melakukan reservasi untuk <strong id="reservationHotelSummary">Villa Ayana Bali</strong></span>
+          <span class="results-count" id="reservationRateSummary">Pool Villa - Rp 7.800.000/malam</span>
         </div>
       </div>
     </section>
@@ -345,35 +345,35 @@
               <!-- Hotel Info with thumbnail, name, room type -->
               <div class="order-hotel-info">
                 <div class="order-hotel-thumb">
-                  <img src="https://picsum.photos/seed/ayana-thumb/160/120" alt="Villa Ayana Bali" width="80" height="60">
+                  <img src="AYANA Resort and Spa, BALI.jpg" alt="Villa Ayana Bali" id="orderHotelImage" width="80" height="60">
                 </div>
                 <div>
-                  <div class="order-hotel-name">Villa Ayana Bali</div>
-                  <div class="order-hotel-room">Pool Villa</div>
-                  <div class="order-hotel-dates">15 Jun 2026 - 18 Jun 2026</div>
+                  <div class="order-hotel-name" id="orderHotelName">Villa Ayana Bali</div>
+                  <div class="order-hotel-room" id="orderSummaryRoom">Pool Villa</div>
+                  <div class="order-hotel-dates" id="orderSummaryDates">Pilih tanggal menginap</div>
                 </div>
               </div>
 
               <!-- Night Count -->
               <div class="order-item">
                 <span>Durasi Menginap</span>
-                <span>3 Malam</span>
+                <span id="summaryNights">0 Malam</span>
               </div>
 
               <!-- Price Breakdown -->
               <div class="order-item">
-                <span>Harga Kamar (3 malam x Rp 7.800.000)</span>
-                <span>Rp 23.400.000</span>
+                <span id="summaryRoomCostLabel">Harga kamar</span>
+                <span id="summaryRoomCost">Rp 0</span>
               </div>
 
               <div class="order-item">
                 <span>Pajak &amp; Layanan (11%)</span>
-                <span>Rp 2.574.000</span>
+                <span id="summaryTax">Rp 0</span>
               </div>
 
               <div class="order-item">
                 <span>Diskon Member (-10%)</span>
-                <span>-Rp 2.340.000</span>
+                <span id="summaryDiscount">-Rp 0</span>
               </div>
 
               <div class="order-item">
