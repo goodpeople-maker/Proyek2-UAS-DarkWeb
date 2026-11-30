@@ -92,7 +92,8 @@
           <!-- Tab Content: Admin -->
           <div class="tab-content content-admin">
             <span class="role-badge role-badge--admin">Akses Administrator</span>
-            <form action="profile.html" method="GET">
+            <form id="admin-login-form" class="role-login-form" data-role="admin" action="admin.html" method="GET">
+              <input type="hidden" name="role" value="admin">
               <div class="form-group">
                 <label for="admin-email">Email / Username</label>
                 <input type="text" id="admin-email" name="admin-email" placeholder="Masukkan email atau username" required>
@@ -103,9 +104,17 @@
               </div>
               <div class="form-row">
                 <label class="checkbox-label">
-                  <input type="checkbox" name="admin-remember"> Ingat saya
+                  <input type="checkbox" id="admin-remember" name="admin-remember"> Ingat saya
                 </label>
                 <a href="#" class="forgot-link">Lupa password?</a>
+              </div>
+              <div class="role-features">
+                <h3>Fitur Admin</h3>
+                <ul>
+                  <li>Kelola reservasi dan data kamar</li>
+                  <li>Tambah promo dan lihat laporan</li>
+                  <li>Pantau status pemesanan tamu</li>
+                </ul>
               </div>
               <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Admin</button>
             </form>
@@ -115,7 +124,8 @@
           <!-- Tab Content: Tamu (default shown) -->
           <div class="tab-content content-tamu">
             <span class="role-badge role-badge--tamu">Akses Tamu</span>
-            <form action="profile.html" method="GET">
+            <form id="tamu-login-form" class="role-login-form" data-role="tamu" action="profile.html" method="GET">
+              <input type="hidden" name="role" value="tamu">
               <div class="form-group">
                 <label for="tamu-email">Email</label>
                 <input type="email" id="tamu-email" name="tamu-email" placeholder="Masukkan alamat email" required>
@@ -126,9 +136,17 @@
               </div>
               <div class="form-row">
                 <label class="checkbox-label">
-                  <input type="checkbox" name="tamu-remember"> Ingat saya
+                  <input type="checkbox" id="tamu-remember" name="tamu-remember"> Ingat saya
                 </label>
                 <a href="#" class="forgot-link">Lupa password?</a>
+              </div>
+              <div class="role-features">
+                <h3>Fitur Tamu</h3>
+                <ul>
+                  <li>Pesan kamar dan cek promo</li>
+                  <li>Lihat riwayat reservasi</li>
+                  <li>Akses profil dan penawaran khusus</li>
+                </ul>
               </div>
               <button type="submit" class="btn btn-primary btn-block">Masuk</button>
             </form>
@@ -139,7 +157,8 @@
           <!-- Tab Content: Internal -->
           <div class="tab-content content-internal">
             <span class="role-badge role-badge--internal">Akses Internal</span>
-            <form action="profile.html" method="GET">
+            <form id="internal-login-form" class="role-login-form" data-role="internal" action="profile.html" method="GET">
+              <input type="hidden" name="role" value="internal">
               <div class="form-group">
                 <label for="internal-id">ID Karyawan</label>
                 <input type="text" id="internal-id" name="internal-id" placeholder="Masukkan ID karyawan" required>
@@ -150,8 +169,16 @@
               </div>
               <div class="form-row">
                 <label class="checkbox-label">
-                  <input type="checkbox" name="internal-remember"> Ingat saya
+                  <input type="checkbox" id="internal-remember" name="internal-remember"> Ingat saya
                 </label>
+              </div>
+              <div class="role-features">
+                <h3>Fitur Staff</h3>
+                <ul>
+                  <li>Konfirmasi reservasi dan check-in tamu</li>
+                  <li>Update status kamar dan layanan</li>
+                  <li>Kelola tugas operasional hotel</li>
+                </ul>
               </div>
               <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Staff</button>
             </form>
@@ -221,6 +248,6 @@
       </div>
     </div>
   </footer>
-
+  <script src="script.js"></script>
 </body>
 </html>

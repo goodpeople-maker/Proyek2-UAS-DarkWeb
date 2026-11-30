@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard admin DarkPalace - Lihat semua reservasi terkonfirmasi dan kelola pemesanan.">
+  <meta name="keywords" content="admin dashboard, reservasi terkonfirmasi, DarkPalace, manajemen reservasi">
+  <meta name="author" content="DarkPalace">
+  <title>Admin Dashboard - DarkPalace</title>
+  <link rel="stylesheet" href="style (1).css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+          <div class="logo-icon">D</div>
+          <div class="logo-text">Dark<span>Palace</span></div>
+        </a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="login.html" class="btn btn-primary btn-sm">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-hero" aria-label="Halaman Admin">
+      <div class="container">
+        <div class="page-hero-content">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Admin Dashboard</span>
+          </nav>
+          <h1>Admin Dashboard</h1>
+          <p>Kelola reservasi terkonfirmasi dan pantau aktivitas pemesanan di DarkPalace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" aria-label="Dashboard Admin">
+      <div class="container">
+        <div class="admin-summary">
+          <div class="dashboard-stat-card">
+            <div class="stat-icon stat-icon--booking" aria-hidden="true">&#9745;</div>
+            <div class="stat-info">
+              <span id="admin-total-reservations" class="stat-value">0</span>
+              <span class="stat-label">Total Reservasi</span>
+            </div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="stat-icon stat-icon--confirmed" aria-hidden="true">&#10003;</div>
+            <div class="stat-info">
+              <span id="admin-confirmed-count" class="stat-value">0</span>
+              <span class="stat-label">Terkonfirmasi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>Reservasi Terkonfirmasi</h2>
+            <p>Semua reservasi yang disimpan setelah konfirmasi oleh tamu akan ditampilkan di sini.</p>
+          </div>
+
+          <div class="admin-actions">
+            <button id="admin-add-toggle" class="btn btn-primary btn-sm" type="button">Tambah Data Reservasi</button>
+          </div>
+
+          <div id="admin-add-form-container" class="admin-add-form-container hidden">
+            <form id="adminAddReservationForm" class="admin-add-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="nama-depan-admin">Nama Depan</label>
+                  <input id="nama-depan-admin" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="nama-belakang-admin">Nama Belakang</label>
+                  <input id="nama-belakang-admin" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="email-admin">Email</label>
+                  <input id="email-admin" type="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="telepon-admin">Telepon</label>
+                  <input id="telepon-admin" type="tel" required>
+                </div>
+                <div class="form-group">
+                  <label for="hotel-admin">Hotel</label>
+                  <input id="hotel-admin" type="text" value="Villa Ayana Bali" required>
+                </div>
+                <div class="form-group">
+                  <label for="room-type-admin">Tipe Kamar</label>
+                  <select id="room-type-admin" required>
+                    <option value="deluxe">Deluxe Room</option>
+                    <option value="suite">Suite Premium</option>
+                    <option value="pool-villa">Pool Villa</option>
+                    <option value="presidential">Presidential Suite</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="checkin-admin">Check-in</label>
+                  <input id="checkin-admin" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="checkout-admin">Check-out</label>
+                  <input id="checkout-admin" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="jumlah-kamar-admin">Jumlah Kamar</label>
+                  <input id="jumlah-kamar-admin" type="number" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                  <label for="dewasa-admin">Dewasa</label>
+                  <input id="dewasa-admin" type="number" min="1" value="2" required>
+                </div>
+                <div class="form-group">
+                  <label for="anak-admin">Anak</label>
+                  <input id="anak-admin" type="number" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                  <label for="pembayaran-admin">Metode Pembayaran</label>
+                  <select id="pembayaran-admin" required>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="Kartu Kredit">Kartu Kredit</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                    <option value="Bayar di Hotel">Bayar di Hotel</option>
+                  </select>
+                </div>
+                <div class="form-group form-group-full">
+                  <label for="permintaan-khusus-admin">Permintaan Khusus</label>
+                  <textarea id="permintaan-khusus-admin" rows="3" placeholder="Opsional"></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Data</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="admin-reservations-list" class="admin-reservations-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="DarkPalace - Beranda">
+            <div class="logo-icon">D</div>
+            <div class="logo-text">Dark<span>Palace</span></div>
+          </a>
+          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Lihat data pemesanan dan kelola reservasi terkonfirmasi dari dashboard admin.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Kontak</h4>
+          <ul>
+            <li>Jl. Sudirman No. 123, Jakarta Selatan 12190</li>
+            <li><a href="tel:+62211234567">+62 21 1234 567</a></li>
+            <li><a href="mailto:info@DarkPalace.id">info@DarkPalace.id</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 DarkPalace. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Reservasi Villa Ayana Bali - Selesaikan pemesanan penginapan mewah Anda di DarkPalace.">
+  <meta name="description"
+    content="Reservasi Villa Ayana Bali - Selesaikan pemesanan penginapan mewah Anda di DarkPalace.">
   <meta name="keywords" content="reservasi hotel, booking villa, pemesanan online, DarkPalace, villa ayana bali">
   <meta name="author" content="DarkPalace">
   <title>Reservasi - DarkPalace</title>
   <link rel="stylesheet" href="style (1).css">
 </head>
+
 <body>
 
   <!-- ============================================
@@ -75,7 +78,11 @@
             <span aria-hidden="true">/</span>
             <a href="hotels.html">Hotel &amp; Villa</a>
             <span aria-hidden="true">/</span>
+<<<<<<< HEAD
             <a href="hotel-detail.html" id="reservationHotelBreadcrumb">Villa Ayana Bali</a>
+=======
+            <a href="ayana-detail.html">Villa Ayana Bali</a>
+>>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
             <span aria-hidden="true">/</span>
             <span class="current" aria-current="page">Reservasi</span>
           </nav>
@@ -138,7 +145,8 @@
                   </div>
                   <div class="form-group">
                     <label for="nama-belakang">Nama Belakang <span class="required">*</span></label>
-                    <input type="text" id="nama-belakang" name="nama-belakang" placeholder="Masukkan nama belakang" required>
+                    <input type="text" id="nama-belakang" name="nama-belakang" placeholder="Masukkan nama belakang"
+                      required>
                     <span class="validation-msg error">Nama belakang wajib diisi</span>
                     <span class="validation-msg success">Nama belakang valid</span>
                   </div>
@@ -153,7 +161,8 @@
 
                 <div class="form-group">
                   <label for="telepon">Nomor Telepon <span class="required">*</span></label>
-                  <input type="tel" id="telepon" name="telepon" placeholder="+62 812 3456 7890" required pattern="[+0-9\s]{10,15}">
+                  <input type="tel" id="telepon" name="telepon" placeholder="+62 812 3456 7890" required
+                    pattern="[+0-9\s]{10,15}">
                   <span class="validation-msg error">Nomor telepon wajib diisi (format: +62 812 3456 7890)</span>
                   <span class="validation-msg success">Nomor telepon valid</span>
                 </div>
@@ -283,7 +292,8 @@
 
                 <div class="form-group">
                   <label for="permintaan-khusus">Permintaan Khusus</label>
-                  <textarea id="permintaan-khusus" name="permintaan-khusus" placeholder="Contoh: Kamar lantai atas, tempat tidur tambahan, kue ulang tahun, dll."></textarea>
+                  <textarea id="permintaan-khusus" name="permintaan-khusus"
+                    placeholder="Contoh: Kamar lantai atas, tempat tidur tambahan, kue ulang tahun, dll."></textarea>
                 </div>
               </div>
 
@@ -315,19 +325,23 @@
 
                 </div>
 
-                <p style="margin-top: var(--space-md); font-size: var(--fs-xs); color: var(--color-muted);">Pembayaran aman dan terenkripsi</p>
+                <p style="margin-top: var(--space-md); font-size: var(--fs-xs); color: var(--color-muted);">Pembayaran
+                  aman dan terenkripsi</p>
               </div>
 
               <!-- Simpan ke Profil Note -->
               <div class="form-group">
-                <p class="profile-save-note">Setelah konfirmasi, detail reservasi Anda akan tersimpan di <a href="profile.html">profil</a> untuk memudahkan pemesanan berikutnya.</p>
+                <p class="profile-save-note">Setelah konfirmasi, detail reservasi Anda akan tersimpan di <a
+                    href="profile.html">profil</a> untuk memudahkan pemesanan berikutnya.</p>
               </div>
 
               <!-- Submit Button -->
-              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; text-align: center; display: block;">Konfirmasi Reservasi</button>
+              <button type="submit" class="btn btn-primary btn-lg"
+                style="width: 100%; text-align: center; display: block;">Konfirmasi Reservasi</button>
 
               <!-- Login Link -->
-              <p style="text-align: center; margin-top: var(--space-lg); font-size: var(--fs-sm); color: var(--color-muted);">
+              <p
+                style="text-align: center; margin-top: var(--space-lg); font-size: var(--fs-sm); color: var(--color-muted);">
                 Sudah punya akun? <a href="login.html" style="color: var(--color-gold); font-weight: 600;">Masuk</a>
               </p>
 
@@ -345,35 +359,62 @@
               <!-- Hotel Info with thumbnail, name, room type -->
               <div class="order-hotel-info">
                 <div class="order-hotel-thumb">
+<<<<<<< HEAD
                   <img src="AYANA Resort and Spa, BALI.jpg" alt="Villa Ayana Bali" id="orderHotelImage" width="80" height="60">
                 </div>
                 <div>
                   <div class="order-hotel-name" id="orderHotelName">Villa Ayana Bali</div>
                   <div class="order-hotel-room" id="orderSummaryRoom">Pool Villa</div>
                   <div class="order-hotel-dates" id="orderSummaryDates">Pilih tanggal menginap</div>
+=======
+                  <img src="https://picsum.photos/seed/ayana-thumb/160/120" alt="Villa Ayana Bali" width="80"
+                    height="60">
+                </div>
+                <div>
+                  <div class="order-hotel-name" id="summaryHotel"></div>
+                  <div class="order-hotel-room" id="summaryRoom"></div>
+                  <div class="order-hotel-dates" id="summaryDate"></div>
+>>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
                 </div>
               </div>
 
               <!-- Night Count -->
               <div class="order-item">
                 <span>Durasi Menginap</span>
+<<<<<<< HEAD
                 <span id="summaryNights">0 Malam</span>
+=======
+                <span id="summaryNight">0 Malam</span>
+>>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
               </div>
 
               <!-- Price Breakdown -->
               <div class="order-item">
+<<<<<<< HEAD
                 <span id="summaryRoomCostLabel">Harga kamar</span>
                 <span id="summaryRoomCost">Rp 0</span>
+=======
+                <span id="summaryPriceText"></span>
+                <span id="summaryPrice"></span>
+>>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
               </div>
 
               <div class="order-item">
                 <span>Pajak &amp; Layanan (11%)</span>
+<<<<<<< HEAD
                 <span id="summaryTax">Rp 0</span>
+=======
+                <span id="summaryTax"></span>
+>>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
               </div>
 
               <div class="order-item">
                 <span>Diskon Member (-10%)</span>
+<<<<<<< HEAD
                 <span id="summaryDiscount">-Rp 0</span>
+=======
+                <span id="summaryDiscount"></span>
+>>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
               </div>
 
               <div class="order-item">
@@ -398,7 +439,8 @@
 
               <!-- Help Link -->
               <p style="margin-top: var(--space-lg); text-align: center; font-size: var(--fs-sm);">
-                Butuh bantuan? <a href="contact.html" style="color: var(--color-gold); font-weight: 600;">Hubungi kami</a>
+                Butuh bantuan? <a href="contact.html" style="color: var(--color-gold); font-weight: 600;">Hubungi
+                  kami</a>
               </p>
 
             </div>
@@ -423,7 +465,8 @@
             <div class="logo-icon">D</div>
             <div class="logo-text">Dark<span>Palace</span></div>
           </a>
-          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Kami menghadirkan pengalaman menginap premium dengan layanan berkelas dunia untuk setiap perjalanan Anda.</p>
+          <p>Platform reservasi hotel dan villa mewah terpercaya di Indonesia. Kami menghadirkan pengalaman menginap
+            premium dengan layanan berkelas dunia untuk setiap perjalanan Anda.</p>
           <div class="footer-social">
             <a href="#" aria-label="Facebook">f</a>
             <a href="#" aria-label="Twitter">t</a>
@@ -479,6 +522,7 @@
       </div>
     </div>
   </footer>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
