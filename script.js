@@ -3,21 +3,24 @@
 
 const introSlides=document.querySelectorAll(".intro-slide");
 let introIndex=0;
-setInterval(()=>{
-introSlides[introIndex].classList.remove("active");
-introIndex++;
-if(introIndex>=introSlides.length){
-introIndex=0;
+if (introSlides.length) {
+    setInterval(() => {
+        introSlides[introIndex].classList.remove("active");
+        introIndex = (introIndex + 1) % introSlides.length;
+        introSlides[introIndex].classList.add("active");
+    }, 3000);
 }
-introSlides[introIndex].classList.add("active");
-},3000);
 /* HILANGKAN INTRO */
 window.addEventListener("load",()=>{
+const intro = document.getElementById("intro");
+if (!intro) {
+    return;
+}
 setTimeout(()=>{
-document.getElementById("intro").style.opacity="0";
-document.getElementById("intro").style.transition="1s";
+intro.style.opacity="0";
+intro.style.transition="1s";
 setTimeout(()=>{
-document.getElementById("intro").style.display="none";
+intro.style.display="none";
 },1000);
 },5000);
 // =========================
@@ -38,7 +41,6 @@ const roomLabels = {
     presidential: "Presidential Suite"
 };
 
-<<<<<<< HEAD
 const accommodationImages = {
     "AKM-001": "AYANA Resort and Spa, BALI.jpg",
     "AKM-002": "grand mercure jkt.jpg",
@@ -335,13 +337,8 @@ function initAccommodationFilters() {
     updateListing();
 }
 
-// =========================
-// Formulir reservasi
-// =========================
-=======
 const themeStorageKey = "themePreference";
 const themeToggleId = "theme-toggle";
->>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
 
 const form = document.getElementById("reservationForm");
 const checkIn = document.getElementById("tanggal-checkin");
@@ -349,19 +346,12 @@ const checkOut = document.getElementById("tanggal-checkout");
 const roomType = document.querySelectorAll("input[name='room-type']");
 const roomCount = document.getElementById("jumlah-kamar");
 const totalText = document.getElementById("grandTotal");
-<<<<<<< HEAD
 let currentAccommodation = {
     hotel: "Villa Ayana Bali",
     id: "AKM-001",
     location: "Jimbaran, Bali",
     image: "AYANA Resort and Spa, BALI.jpg"
 };
-=======
-
-function formatCurrency(value) {
-    return "Rp " + value.toLocaleString("id-ID");
-}
->>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
 
 function getSelectedRoom() {
     const selected = document.querySelector("input[name='room-type']:checked");
@@ -372,8 +362,6 @@ function hitungLamaMenginapFromDates(checkInDate, checkOutDate) {
     if (!checkInDate || !checkOutDate) {
         return 0;
     }
-<<<<<<< HEAD
-
     const tgl1 = new Date(checkInDate + "T00:00:00");
     const tgl2 = new Date(checkOutDate + "T00:00:00");
     return Math.round((tgl2 - tgl1) / (1000 * 60 * 60 * 24));
@@ -468,7 +456,7 @@ function initReservationForm() {
     }
     if (hotelBreadcrumb) {
         hotelBreadcrumb.textContent = currentAccommodation.hotel;
-        hotelBreadcrumb.href = currentAccommodation.id === "AKM-001" ? "hotel-detail.html" : "hotels.html";
+        hotelBreadcrumb.href = currentAccommodation.id === "AKM-001" ? "ayana-detail.html" : "hotels.html";
     }
     if (orderHotelName) {
         orderHotelName.textContent = currentAccommodation.hotel;
@@ -957,94 +945,6 @@ initReservationForm();
 initConfirmationActions();
 renderProfileBookings();
 initProfileActions();
-=======
-
-    const tgl1 = new Date(checkInDate);
-    const tgl2 = new Date(checkOutDate);
-    return Math.round((tgl2 - tgl1) / (1000 * 60 * 60 * 24));
-}
-
-function hitungTotal() {
-    if (!totalText || !checkIn || !checkOut || !roomCount) {
-        return 0;
-    }
-
-    if (checkIn.value === "" || checkOut.value === "") {
-        totalText.textContent = "Rp 0";
-        return 0;
-    }
-
-    const room = getSelectedRoom();
-    const harga = roomPrices[room] || roomPrices["pool-villa"];
-    const malam = hitungLamaMenginapFromDates(checkIn.value, checkOut.value);
-
-    if (malam <= 0) {
-        totalText.textContent = "Tanggal tidak valid";
-        return 0;
-    }
-
-    const jumlah = parseInt(roomCount.value || "1", 10);
-    const subtotal = harga * malam * jumlah;
-    const pajak = subtotal * 0.11;
-    const diskon = subtotal * 0.10;
-    const total = subtotal + pajak - diskon;
-
-    totalText.textContent = formatCurrency(total);
-    return total;
-}
-
-function updateOrderSummary() {
-    if (!document.getElementById("summaryHotel")) return;
-    const hotel = localStorage.getItem("selectedHotel") || "Villa Ayana Bali";
-    const room = getSelectedRoom();
-    const roomName = roomLabels[room];
-    const harga = roomPrices[room]
-    const malam = hitungLamaMenginapFromDates(
-        checkIn.value,
-        checkOut.value
-    );
-    const kamar = parseInt(roomCount.value || 1);
-    const subtotal = harga * malam * kamar;
-    const pajak = subtotal * 0.11;
-    const diskon = subtotal * 0.10;
-    const total = subtotal + pajak - diskon;
-
-    document.getElementById("summaryHotel").textContent = hotel;
-
-    document.getElementById("summaryRoom").textContent = roomName;
-
-    document.getElementById("summaryDate").textContent =
-        checkIn.value + " - " + checkOut.value;
-
-    document.getElementById("summaryNight").textContent =
-        malam + " Malam";
-
-    document.getElementById("summaryPriceText").textContent =
-        `Harga Kamar (${malam} malam × ${kamar} kamar × ${formatCurrency(harga)})`;
-
-    document.getElementById("summaryPrice").textContent =
-        formatCurrency(subtotal);
-
-    document.getElementById("summaryTax").textContent =
-        formatCurrency(pajak);
-
-    document.getElementById("summaryDiscount").textContent =
-        "- " + formatCurrency(diskon);
-
-    document.getElementById("grandTotal").textContent =
-        formatCurrency(total);}
-if (checkIn) {
-    checkIn.addEventListener("change", hitungTotal);}
-if (checkIn) {
-    checkIn.addEventListener("change", updateOrderSummary);}
-if (checkOut) {
-    checkOut.addEventListener("change", updateOrderSummary);}
-if (roomCount) {
-    roomCount.addEventListener("change", updateOrderSummary);}
-roomType.forEach(function(r){
-    r.addEventListener("change", updateOrderSummary);});
-
-updateOrderSummary();
 
 function updateThemeToggleUI(theme) {
     const toggle = document.getElementById(themeToggleId);
@@ -1156,97 +1056,6 @@ function formatDateTime(dateString) {
         year: "numeric",
         hour: "2-digit",
         minute: "2-digit"
-    });
-}
-
-if (form) {
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        const nama = document.getElementById("nama-depan").value.trim();
-        const belakang = document.getElementById("nama-belakang").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const telepon = document.getElementById("telepon").value.trim();
-
-        if (nama === "") {
-            alert("Nama depan wajib diisi");
-            return;
-        }
-
-        if (belakang === "") {
-            alert("Nama belakang wajib diisi");
-            return;
-        }
-
-        if (!email.includes("@")) {
-            alert("Email tidak valid");
-            return;
-        }
-
-        if (telepon.length < 10) {
-            alert("Nomor telepon tidak valid");
-            return;
-        }
-
-        if (checkIn && checkOut && (checkIn.value === "" || checkOut.value === "")) {
-            alert("Tanggal menginap wajib diisi");
-            return;
-        }
-
-        if (checkIn && checkOut && new Date(checkOut.value) <= new Date(checkIn.value)) {
-            alert("Check Out harus setelah Check In");
-            return;
-        }
-
-        const total = hitungTotal();
-        const hotelTerpilih =
-            localStorage.getItem("selectedHotel") || "Villa Ayana Bali";
-        const selectedRoom = getSelectedRoom();
-        const harga = roomPrices[selectedRoom];
-        const malam = hitungLamaMenginapFromDates(checkIn.value, checkOut.value);
-        const jumlahKamar = parseInt(document.getElementById("jumlah-kamar").value);
-
-        const subtotal = harga * malam * jumlahKamar;
-        const pajak = subtotal * 0.11;
-        const diskon = subtotal * 0.10;
-        const totalBayar = subtotal + pajak - diskon;
-
-        const data = {
-            nama: nama + " " + belakang,
-            email,
-            telepon,
-
-            hotel: hotelTerpilih,
-
-            room: roomLabels[selectedRoom],
-
-            checkIn: checkIn.value,
-            checkOut: checkOut.value,
-
-            malam: malam,
-
-            kamar: jumlahKamar,
-
-            dewasa: document.getElementById("tamu-dewasa").value,
-            anak: document.getElementById("jumlah-anak").value,
-
-            hargaPerMalam: harga,
-            subtotal: subtotal,
-            pajak: pajak,
-            diskon: diskon,
-            total: totalBayar,
-
-            metodePembayaran:
-                document.querySelector("input[name='metode-pembayaran']:checked")?.value,
-
-            permintaanKhusus:
-                document.getElementById("permintaan-khusus").value
-        };
-
-        localStorage.setItem("reservation", JSON.stringify(data));
-        saveConfirmedReservation(data);
-        alert("Reservasi berhasil!");
-        window.location.href = "confirmation.html";
     });
 }
 
@@ -1420,63 +1229,6 @@ roleLoginForms.forEach(function (form) {
     });
 });
 
-const reservation = JSON.parse(localStorage.getItem("reservation") || "null");
-
-if (reservation) {
-    const namaEl = document.getElementById("nama");
-    const emailEl = document.getElementById("emailUser");
-    const teleponEl = document.getElementById("teleponUser");
-    const checkInEl = document.getElementById("checkIn");
-    const checkOutEl = document.getElementById("checkOut");
-    const jumlahKamarEl = document.getElementById("jumlahKamar");
-    const jumlahTamuEl = document.getElementById("jumlahTamu");
-    const tipeKamarEl = document.getElementById("tipeKamar");
-    const totalBayarEl = document.getElementById("totalBayar");
-    const hotelEl = document.getElementById("hotel");
-    const durasiEl = document.getElementById("durasiMenginap");
-
-    if (namaEl) namaEl.textContent = reservation.nama;
-    if (emailEl) emailEl.textContent = reservation.email;
-    if (teleponEl) teleponEl.textContent = reservation.telepon;
-    if (hotelEl) hotelEl.textContent = reservation.hotel || "Villa Ayana Bali";
-    if (checkInEl) checkInEl.textContent = reservation.checkIn;
-    if (checkOutEl) checkOutEl.textContent = reservation.checkOut;
-    if (jumlahKamarEl) jumlahKamarEl.textContent = reservation.kamar;
-    if (jumlahTamuEl) jumlahTamuEl.textContent = reservation.dewasa + " Dewasa, " + reservation.anak + " Anak";
-    if (tipeKamarEl) tipeKamarEl.textContent = reservation.room;
-    if (durasiEl) {
-        const malam = reservation.malam || hitungLamaMenginapFromDates(reservation.checkIn, reservation.checkOut);
-        durasiEl.textContent = malam + " Malam";
-    }
-    if (totalBayarEl)
-        totalBayarEl.textContent =
-            formatCurrency(reservation.total);
-}
-
-const hargaKamarEl = document.getElementById("hargaKamar");
-const pajakEl = document.getElementById("pajak");
-const diskonEl = document.getElementById("diskon");
-
-if (hargaKamarEl) {
-    hargaKamarEl.innerHTML =
-        formatCurrency(reservation.subtotal) +
-        "<br><small>(" +
-        reservation.malam +
-        " malam × " +
-        formatCurrency(reservation.hargaPerMalam) +
-        ")</small>";
-}
-
-if (pajakEl) {
-    pajakEl.textContent =
-        formatCurrency(reservation.pajak);
-}
-
-if (diskonEl) {
-    diskonEl.textContent =
-        "- " + formatCurrency(reservation.diskon);
-}
-
 renderAdminConfirmedReservations();
 initializeAdminAddForm();
 document.addEventListener("click", handleAdminActionClick);
@@ -1492,6 +1244,9 @@ if (checkinInput && checkoutInput) {
 document.addEventListener("DOMContentLoaded", () => {
 
     const slides = document.querySelectorAll(".hero-slider .slide");
+    if (!slides.length) {
+        return;
+    }
 
     let current = 0;
 
@@ -1513,4 +1268,3 @@ document.addEventListener("DOMContentLoaded", () => {
     },4000);
 
 });
->>>>>>> 8e45b3a7e65e1d220d4645fb9c76def128aca8a5
