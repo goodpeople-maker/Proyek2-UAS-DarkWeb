@@ -10,23 +10,19 @@ if (introSlides.length) {
         introSlides[introIndex].classList.add("active");
     }, 3000);
 }
-/* HILANGKAN INTRO */
-window.addEventListener("load",()=>{
 const intro = document.getElementById("intro");
-if (!intro) {
-    return;
+if (intro) {
+    setTimeout(() => {
+        intro.style.transition = "opacity 200ms ease";
+        intro.style.opacity = "0";
+        setTimeout(() => {
+            intro.style.display = "none";
+        }, 200);
+    }, 500);
 }
-setTimeout(()=>{
-intro.style.opacity="0";
-intro.style.transition="1s";
-setTimeout(()=>{
-intro.style.display="none";
-},1000);
-},5000);
 // =========================
 // Data reservasi dan utilitas
 // =========================
-});
 const roomPrices = {
     deluxe: 3500000,
     suite: 5200000,
@@ -41,15 +37,15 @@ const roomLabels = {
     presidential: "Presidential Suite"
 };
 
-const accommodationImages = {
-    "AKM-001": "AYANA Resort and Spa, BALI.jpg",
-    "AKM-002": "grand mercure jkt.jpg",
-    "AKM-003": "the ritz carlton bali.jpg",
-    "AKM-004": "kempinski jkt.jpg",
-    "AKM-005": "amanjiwo brbdr.jpg",
-    "AKM-006": "plataran komodo.jpg",
-    "AKM-007": "alila uluwatu.jpg",
-    "AKM-008": "tugu malang.jpg"
+const accommodationData = {
+    "AKM-001": { hotel: "Villa Ayana Bali", location: "Jimbaran, Bali", image: "AYANA Resort and Spa, BALI.jpg", detail: "ayana-detail.html", price: 3500000 },
+    "AKM-002": { hotel: "Grand Mercure Jakarta", location: "Menteng, Jakarta", image: "grand mercure jkt.jpg", detail: "grand-detail.html", price: 1800000 },
+    "AKM-003": { hotel: "The Ritz-Carlton Bali", location: "Nusa Dua, Bali", image: "the ritz carlton bali.jpg", detail: "carlton-detail.html", price: 5200000 },
+    "AKM-004": { hotel: "Hotel Indonesia Kempinski", location: "Bundaran HI, Jakarta", image: "kempinski jkt.jpg", detail: "kempinski-detail.html", price: 4100000 },
+    "AKM-005": { hotel: "Amanjiwo Borobudur", location: "Magelang, Jawa Tengah", image: "amanjiwo brbdr.jpg", detail: "amanjiwo-detail.html", price: 8500000 },
+    "AKM-006": { hotel: "Plataran Komodo", location: "Labuan Bajo, NTT", image: "plataran komodo.jpg", detail: "plataran-detail.html", price: 4700000 },
+    "AKM-007": { hotel: "Alila Villas Uluwatu", location: "Uluwatu, Bali", image: "alila uluwatu.jpg", detail: "alila-detail.html", price: 6200000 },
+    "AKM-008": { hotel: "Hotel Tugu Malang", location: "Malang, Jawa Timur", image: "tugu malang.jpg", detail: "tugu-detail.html", price: 1200000 }
 };
 
 function formatCurrency(value) {
@@ -77,22 +73,217 @@ function writeStoredValue(key, value) {
     }
 }
 
-function generateBookingId(existingBookings) {
+function generateMasterId(prefix, existingIds) {
     const now = new Date();
     const datePart = [
         now.getFullYear(),
         String(now.getMonth() + 1).padStart(2, "0"),
         String(now.getDate()).padStart(2, "0")
     ].join("");
-    let bookingId;
+    let id;
 
     do {
-        bookingId = "RSV-" + datePart + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
-    } while (existingBookings.some(function (booking) {
-        return booking.bookingId === bookingId;
-    }));
+        id = prefix + "-" + datePart + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+    } while (existingIds.includes(id));
 
-    return bookingId;
+    return id;
+}
+
+function getTransactionIds(bookings) {
+    return bookings.filter(function (booking) {
+        return booking && typeof booking === "object";
+    }).reduce(function (ids, booking) {
+        return ids.concat([booking.bookingId, booking.paymentId, booking.cancellationId, booking.refundId].filter(Boolean));
+    }, []);
+}
+
+function generateBookingId(existingBookings) {
+    return generateMasterId("RSV", getTransactionIds(existingBookings));
+}
+
+function getRoomMasterId(accommodationId, room) {
+    const roomCodes = {
+        deluxe: "01",
+        suite: "02",
+        "pool-villa": "03",
+        presidential: "04"
+    };
+    return accommodationId + "-KMR-" + (roomCodes[room] || "00");
+}
+
+function getRoomTypeKey(label) {
+    const normalized = (label || "").toLocaleLowerCase("id-ID");
+    if (normalized.includes("presidential")) {
+        return "presidential";
+    }
+    if (normalized.includes("deluxe")) {
+        return "deluxe";
+    }
+    if (normalized.includes("suite")) {
+        return "suite";
+    }
+    if (normalized.includes("villa")) {
+        return "pool-villa";
+    }
+    return "pool-villa";
+}
+
+function initializeAccommodationSearch() {
+    const searchForm = document.getElementById("accommodationSearchForm");
+    const searchIdInput = document.getElementById("searchId");
+    if (searchForm && searchIdInput) {
+        searchForm.addEventListener("submit", function () {
+            searchIdInput.value = generateMasterId("SRC", []);
+        });
+    }
+}
+
+function initializeAccommodationDetail() {
+    const filename = decodeURIComponent(window.location.pathname.split("/").pop()).toLowerCase();
+    const accommodation = Object.keys(accommodationData).map(function (id) {
+        return Object.assign({ id: id }, accommodationData[id]);
+    }).find(function (item) {
+        return item.detail === filename;
+    });
+    if (!accommodation) {
+        return;
+    }
+
+    if (!document.querySelector(".accommodation-code")) {
+        const title = document.querySelector("main h1");
+        if (title) {
+            const code = document.createElement("p");
+            code.className = "accommodation-code";
+            code.textContent = "ID Akomodasi: " + accommodation.id;
+            title.insertAdjacentElement("afterend", code);
+        }
+    }
+
+    document.querySelectorAll('a[href^="reservation.html"]').forEach(function (link) {
+        if (link.closest('form[action="reservation.html"]')) {
+            return;
+        }
+        const roomCard = link.closest(".room-card");
+        const recommendationCard = link.closest(".hotel-card");
+        const recommendationTitle = recommendationCard && recommendationCard.querySelector("h3");
+        const linkedAccommodation = recommendationTitle
+            ? Object.keys(accommodationData).map(function (id) {
+                return Object.assign({ id: id }, accommodationData[id]);
+            }).find(function (item) {
+                return item.hotel.toLocaleLowerCase("id-ID") === recommendationTitle.textContent.trim().toLocaleLowerCase("id-ID");
+            })
+            : null;
+        const bookingAccommodation = linkedAccommodation || accommodation;
+        const roomLabelElement = roomCard && roomCard.querySelector("h4");
+        const roomLabel = roomLabelElement ? roomLabelElement.textContent.trim() : "";
+        const priceElement = roomCard && roomCard.querySelector(".room-price-value");
+        const roomRate = priceElement
+            ? Number(priceElement.textContent.replace(/[^\d]/g, ""))
+            : bookingAccommodation.price;
+        const roomKey = roomCard ? getRoomTypeKey(roomLabel) : "pool-villa";
+        const bookingUrl = new URL(link.getAttribute("href"), window.location.href);
+
+        bookingUrl.searchParams.set("hotel", bookingAccommodation.hotel);
+        bookingUrl.searchParams.set("accommodationId", bookingAccommodation.id);
+        bookingUrl.searchParams.set("location", bookingAccommodation.location);
+        bookingUrl.searchParams.set("rate", String(roomRate || bookingAccommodation.price));
+        bookingUrl.searchParams.set("room", roomKey);
+        bookingUrl.searchParams.set("roomLabel", roomLabel || "Kamar Standar");
+        bookingUrl.searchParams.set("searchId", generateMasterId("SRC", []));
+
+        if (roomCard) {
+            const roomCards = Array.from(document.querySelectorAll(".room-card"));
+            const roomIndex = roomCards.indexOf(roomCard) + 1;
+            bookingUrl.searchParams.set("roomMasterId", accommodation.id + "-KMR-" + String(roomIndex).padStart(2, "0"));
+        } else if (linkedAccommodation) {
+            bookingUrl.searchParams.set("roomMasterId", linkedAccommodation.id + "-KMR-03");
+        }
+        link.href = bookingUrl.pathname.split("/").pop() + bookingUrl.search;
+    });
+
+    document.querySelectorAll('form[action="reservation.html"]').forEach(function (formElement) {
+        const selects = Array.from(formElement.querySelectorAll("select"));
+        const roomSelect = formElement.querySelector('select[name="tipe"]') || selects[2];
+        const adults = formElement.querySelector('[name="tamu"]') || selects[0];
+        const rooms = formElement.querySelector('[name="kamar"]') || selects[1];
+        const dateFields = Array.from(formElement.querySelectorAll('input[type="date"]'));
+        const checkInField = formElement.querySelector('[name="checkin"]') || dateFields[0];
+        const checkOutField = formElement.querySelector('[name="checkout"]') || dateFields[1];
+        const searchId = generateMasterId("SRC", []);
+
+        function updateSidebarBookingLink() {
+            const bookingLink = formElement.querySelector('a[href^="reservation.html"]');
+            const roomLabel = roomSelect && roomSelect.selectedOptions[0]
+                ? roomSelect.selectedOptions[0].textContent.trim()
+                : "Kamar Standar";
+            const roomKey = getRoomTypeKey(roomLabel);
+            const roomCards = Array.from(document.querySelectorAll(".room-card"));
+            const selectedRoomCard = roomCards.find(function (card) {
+                const title = card.querySelector("h4");
+                return title && title.textContent.trim() === roomLabel;
+            });
+            const roomPriceElement = selectedRoomCard && selectedRoomCard.querySelector(".room-price-value");
+            const roomRate = roomPriceElement
+                ? Number(roomPriceElement.textContent.replace(/[^\d]/g, ""))
+                : roomPrices[roomKey] || accommodation.price;
+            const nights = checkInField && checkOutField && checkInField.value && checkOutField.value
+                ? Math.max(1, hitungLamaMenginapFromDates(checkInField.value, checkOutField.value))
+                : 1;
+            const roomCountMatch = rooms ? rooms.value.match(/^\s*(\d+)/) : null;
+            const selectedRoomCount = roomCountMatch ? Number(roomCountMatch[1]) : 1;
+            const nightlyEstimate = Array.from(formElement.querySelectorAll("span")).find(function (element) {
+                return /×\s*\d+\s*malam/i.test(element.textContent);
+            });
+            const totalLabel = Array.from(formElement.querySelectorAll("strong")).find(function (element) {
+                return element.textContent.trim() === "Estimasi Total";
+            });
+            if (nightlyEstimate) {
+                nightlyEstimate.textContent = formatCurrency(roomRate) + " × " + nights + " malam";
+            }
+            if (totalLabel && totalLabel.nextElementSibling) {
+                totalLabel.nextElementSibling.textContent = formatCurrency(roomRate * nights * selectedRoomCount);
+            }
+            const bookingUrl = new URL("reservation.html", window.location.href);
+            bookingUrl.searchParams.set("hotel", accommodation.hotel);
+            bookingUrl.searchParams.set("accommodationId", accommodation.id);
+            bookingUrl.searchParams.set("location", accommodation.location);
+            bookingUrl.searchParams.set("rate", String(roomRate));
+            bookingUrl.searchParams.set("room", roomKey);
+            bookingUrl.searchParams.set("roomLabel", roomLabel);
+            bookingUrl.searchParams.set("searchId", searchId);
+            if (adults || rooms) {
+                const adultCount = adults ? adults.value.match(/^\s*(\d+)/) : null;
+                const selectedRoomCount = rooms ? rooms.value.match(/^\s*(\d+)/) : null;
+                bookingUrl.searchParams.set("tamu", adultCount ? adultCount[1] : "2");
+                bookingUrl.searchParams.set("kamar", selectedRoomCount ? selectedRoomCount[1] : "1");
+            }
+            if (checkInField && checkInField.value) {
+                bookingUrl.searchParams.set("checkin", checkInField.value);
+            }
+            if (checkOutField && checkOutField.value) {
+                bookingUrl.searchParams.set("checkout", checkOutField.value);
+            }
+            const selectedRoomIndex = selectedRoomCard ? roomCards.indexOf(selectedRoomCard) + 1 : 0;
+            const roomMasterId = selectedRoomIndex
+                ? accommodation.id + "-KMR-" + String(selectedRoomIndex).padStart(2, "0")
+                : getRoomMasterId(accommodation.id, roomKey);
+            bookingUrl.searchParams.set("roomMasterId", roomMasterId);
+
+            const relativeUrl = bookingUrl.pathname.split("/").pop() + bookingUrl.search;
+            formElement.action = relativeUrl;
+            if (bookingLink) {
+                bookingLink.href = relativeUrl;
+            }
+        }
+
+        updateSidebarBookingLink();
+        [roomSelect, adults, rooms, checkInField, checkOutField].forEach(function (control) {
+            if (control) {
+                control.addEventListener("change", updateSidebarBookingLink);
+            }
+        });
+        formElement.addEventListener("submit", updateSidebarBookingLink);
+    });
 }
 
 function formatDate(value) {
@@ -201,6 +392,15 @@ function getPaymentMethodLabel(method) {
     return labels[method] || method || "Belum dipilih";
 }
 
+function getRefundMethodLabel(method) {
+    const labels = {
+        "original-payment": "Metode pembayaran asal",
+        "bank-transfer": "Transfer bank",
+        "e-wallet": "E-Wallet"
+    };
+    return labels[method] || "Belum dipilih";
+}
+
 function getPaymentStatusLabel(booking) {
     if (booking.refundStatus === "refunded" || booking.paymentStatus === "refunded") {
         return "Dana dikembalikan";
@@ -236,11 +436,18 @@ function initAccommodationFilters() {
     const cards = Array.from(listing.querySelectorAll(".hotel-list-card"));
     const searchInput = document.getElementById("accommodation-search");
     const sortSelect = document.getElementById("listing-sort");
+    const minPriceSelect = document.getElementById("filter-min-price");
     const budgetSelect = document.getElementById("filter-budget");
     const count = document.getElementById("listingCount");
     const noResults = listing.querySelector(".no-results");
     const params = new URLSearchParams(window.location.search);
     const destination = params.get("destinasi") || "";
+    const searchId = params.get("searchId") || generateMasterId("SRC", []);
+    const searchMasterId = document.getElementById("searchMasterId");
+
+    if (searchMasterId) {
+        searchMasterId.textContent = "ID Pencarian: " + searchId;
+    }
 
     if (searchInput && destination) {
         searchInput.value = destination;
@@ -256,6 +463,12 @@ function initAccommodationFilters() {
             bookingUrl.searchParams.set("accommodationId", card.dataset.id || "");
             bookingUrl.searchParams.set("rate", card.dataset.price || "0");
             bookingUrl.searchParams.set("location", destinationName);
+            bookingUrl.searchParams.set("searchId", searchId);
+            ["checkin", "checkout", "tamu"].forEach(function (name) {
+                if (params.has(name)) {
+                    bookingUrl.searchParams.set(name, params.get(name));
+                }
+            });
             if (card.dataset.id === "AKM-001") {
                 bookingUrl.searchParams.set("room", "deluxe");
             }
@@ -274,6 +487,7 @@ function initAccommodationFilters() {
         const selectedStars = document.querySelector('input[name="star-filter"]:checked');
         const popularOnly = Boolean(document.getElementById("filter-popular") && document.getElementById("filter-popular").checked);
         const promoOnly = Boolean(document.getElementById("filter-promo") && document.getElementById("filter-promo").checked);
+        const minPrice = minPriceSelect && minPriceSelect.value ? Number(minPriceSelect.value) : 0;
         const maxPrice = budgetSelect && budgetSelect.value ? Number(budgetSelect.value) : Infinity;
         let visibleCount = 0;
 
@@ -289,6 +503,7 @@ function initAccommodationFilters() {
                 })
                 && (!popularOnly || card.dataset.popular === "true")
                 && (!promoOnly || card.dataset.promo === "true")
+                && Number(card.dataset.price) >= minPrice
                 && Number(card.dataset.price) <= maxPrice;
 
             card.style.display = matches ? "grid" : "none";
@@ -329,12 +544,58 @@ function initAccommodationFilters() {
     document.querySelectorAll('.filter-system input[type="checkbox"], .filter-system input[type="radio"]').forEach(function (input) {
         input.addEventListener("change", updateListing);
     });
-    [searchInput, sortSelect, budgetSelect].forEach(function (control) {
+    [searchInput, sortSelect, minPriceSelect, budgetSelect].forEach(function (control) {
         if (control) {
             control.addEventListener(control === searchInput ? "input" : "change", updateListing);
         }
     });
     updateListing();
+}
+
+function initializeFeaturedBookings() {
+    document.querySelectorAll('.hotel-card a[href="reservation.html"]').forEach(function (link) {
+        const card = link.closest(".hotel-card");
+        const title = card && card.querySelector("h3");
+        if (!title) {
+            return;
+        }
+
+        const accommodation = Object.keys(accommodationData).map(function (id) {
+            return Object.assign({ id: id }, accommodationData[id]);
+        }).find(function (item) {
+            return item.hotel.toLocaleLowerCase("id-ID") === title.textContent.trim().toLocaleLowerCase("id-ID");
+        });
+        if (!accommodation) {
+            return;
+        }
+
+        card.dataset.id = accommodation.id;
+        const cardBody = card.querySelector(".hotel-card-body");
+        if (cardBody && !cardBody.querySelector(".accommodation-code")) {
+            const code = document.createElement("span");
+            code.className = "accommodation-code";
+            code.textContent = "ID Akomodasi: " + accommodation.id;
+            const location = cardBody.querySelector(".hotel-card-location");
+            if (location) {
+                location.insertAdjacentElement("afterend", code);
+            } else {
+                cardBody.insertBefore(code, cardBody.firstChild);
+            }
+        }
+
+        const room = accommodation.id === "AKM-001" ? "deluxe" : "pool-villa";
+        const roomLabel = accommodation.id === "AKM-001" ? "Deluxe Room" : "Kamar Standar";
+        const bookingUrl = new URL(link.getAttribute("href"), window.location.href);
+        bookingUrl.searchParams.set("hotel", accommodation.hotel);
+        bookingUrl.searchParams.set("accommodationId", accommodation.id);
+        bookingUrl.searchParams.set("location", accommodation.location);
+        bookingUrl.searchParams.set("rate", String(accommodation.price));
+        bookingUrl.searchParams.set("room", room);
+        bookingUrl.searchParams.set("roomLabel", roomLabel);
+        bookingUrl.searchParams.set("roomMasterId", getRoomMasterId(accommodation.id, room));
+        bookingUrl.searchParams.set("searchId", generateMasterId("SRC", []));
+        link.href = bookingUrl.pathname.split("/").pop() + bookingUrl.search;
+    });
 }
 
 const themeStorageKey = "themePreference";
@@ -429,6 +690,8 @@ function initReservationForm() {
     const location = params.get("location");
     const rate = Number(params.get("rate"));
     const selectedRoomParam = params.get("room");
+    const selectedRoomLabel = params.get("roomLabel");
+    let selectedRoomMasterId = "";
 
     if (hotel) {
         currentAccommodation.hotel = hotel;
@@ -439,8 +702,8 @@ function initReservationForm() {
     if (location) {
         currentAccommodation.location = location;
     }
-    if (accommodationImages[accommodationId]) {
-        currentAccommodation.image = accommodationImages[accommodationId];
+    if (accommodationData[accommodationId]) {
+        currentAccommodation.image = accommodationData[accommodationId].image;
     }
 
     const hotelTitle = document.getElementById("reservationHotel");
@@ -486,7 +749,8 @@ function initReservationForm() {
             const roomTitle = standardRoom.closest(".room-selector-option").querySelector(".room-selector-info h4");
             const roomDescription = standardRoom.closest(".room-selector-option").querySelector(".room-selector-info p");
             const roomPrice = standardRoom.closest(".room-selector-option").querySelector(".room-selector-price");
-            roomTitle.textContent = "Kamar Standar";
+            roomLabels["pool-villa"] = selectedRoomLabel || "Kamar Standar";
+            roomTitle.textContent = roomLabels["pool-villa"];
             roomDescription.textContent = "Harga mengikuti akomodasi yang dipilih";
             roomPrice.textContent = formatCurrency(rate) + " /malam";
         }
@@ -495,6 +759,19 @@ function initReservationForm() {
     if (rateSummary) {
         const selectedRate = roomPrices[getSelectedRoom()] || roomPrices["pool-villa"];
         rateSummary.textContent = (roomLabels[getSelectedRoom()] || getSelectedRoom()) + " - " + formatCurrency(selectedRate) + "/malam";
+    }
+    selectedRoomMasterId = params.get("roomMasterId") || getRoomMasterId(currentAccommodation.id, getSelectedRoom());
+    const accommodationIdSummary = document.getElementById("reservationAccommodationId");
+    const searchIdSummary = document.getElementById("reservationSearchId");
+    const roomIdSummary = document.getElementById("reservationRoomId");
+    if (accommodationIdSummary) {
+        accommodationIdSummary.textContent = currentAccommodation.id;
+    }
+    if (searchIdSummary) {
+        searchIdSummary.textContent = params.get("searchId") || "Pencarian langsung";
+    }
+    if (roomIdSummary) {
+        roomIdSummary.textContent = selectedRoomMasterId;
     }
 
     if (checkIn && params.get("checkin")) {
@@ -517,11 +794,29 @@ function initReservationForm() {
     if (checkOut) {
         checkOut.addEventListener("change", hitungTotal);
     }
+    const guestCount = document.getElementById("tamu-dewasa");
+    const guestParam = (params.get("tamu") || "").match(/^\s*(\d+)/);
+    const roomParam = (params.get("kamar") || "").match(/^\s*(\d+)/)
+        || (params.get("tamu") || "").match(/-\s*(\d+)/);
+    if (guestCount && guestParam && Array.from(guestCount.options).some(function (option) {
+        return option.value === guestParam[1];
+    })) {
+        guestCount.value = guestParam[1];
+    }
+    if (roomCount && roomParam && Array.from(roomCount.options).some(function (option) {
+        return option.value === roomParam[1];
+    })) {
+        roomCount.value = roomParam[1];
+    }
     if (roomCount) {
         roomCount.addEventListener("change", hitungTotal);
     }
     roomType.forEach(function (radio) {
         radio.addEventListener("change", function () {
+            selectedRoomMasterId = getRoomMasterId(currentAccommodation.id, getSelectedRoom());
+            if (roomIdSummary) {
+                roomIdSummary.textContent = selectedRoomMasterId;
+            }
             if (rateSummary) {
                 const selectedRate = roomPrices[getSelectedRoom()] || roomPrices["pool-villa"];
                 rateSummary.textContent = (roomLabels[getSelectedRoom()] || getSelectedRoom()) + " - " + formatCurrency(selectedRate) + "/malam";
@@ -584,9 +879,12 @@ function initReservationForm() {
         const paymentInput = document.querySelector('input[name="metode-pembayaran"]:checked');
         const paymentMethod = paymentInput ? paymentInput.value : "kartu-kredit";
         const existingBookings = getBookings();
+        const roomId = selectedRoomMasterId || getRoomMasterId(currentAccommodation.id, selectedRoom);
         const booking = {
             bookingId: generateBookingId(existingBookings),
+            searchId: params.get("searchId") || "",
             accommodationId: currentAccommodation.id,
+            roomId: roomId,
             nama: firstName + " " + lastName,
             email: email,
             telepon: phone,
@@ -644,6 +942,9 @@ function renderConfirmation(booking) {
     setText("emailUser", booking.email || "");
     setText("teleponUser", booking.telepon || "");
     setText("hotel", booking.hotel || "Villa Ayana Bali");
+    setText("confirmationAccommodationId", booking.accommodationId || "—");
+    setText("confirmationSearchId", booking.searchId || "—");
+    setText("confirmationRoomId", booking.roomId || "—");
     setText("checkIn", formatDate(booking.checkIn));
     setText("checkOut", formatDate(booking.checkOut));
     setText("jumlahKamar", (booking.kamar || "1") + " Kamar");
@@ -652,6 +953,10 @@ function renderConfirmation(booking) {
     setText("durasiMenginap", (booking.malam || 0) + " Malam");
     setText("totalBayar", booking.total || formatCurrency(Number(booking.totalAmount) || 0));
     setText("confirmationPaymentMethod", getPaymentMethodLabel(booking.paymentMethod));
+    setText("confirmationPaymentId", booking.paymentId || "Belum dibayar");
+    setText("confirmationCancellationId", booking.cancellationId || "—");
+    setText("confirmationRefundId", booking.refundId || "—");
+    setText("confirmationRefundMethod", getRefundMethodLabel(booking.refundMethod));
     setText("confirmationPromo", booking.promo || "—");
     setText("confirmationRequest", booking.request || "—");
 
@@ -705,6 +1010,7 @@ function initConfirmationActions() {
             }
             if (confirm("Simulasikan pembayaran berhasil? Tidak ada uang sungguhan yang akan diproses.")) {
                 changeBooking(booking.bookingId, function (item) {
+                    item.paymentId = item.paymentId || generateMasterId("PAY", getTransactionIds(getBookings()));
                     item.paymentStatus = "paid";
                     item.bookingStatus = "confirmed";
                     item.paidAt = new Date().toISOString();
@@ -770,7 +1076,9 @@ function createBookingCard(booking) {
     const info = document.createElement("div");
     info.className = "booking-detail-info";
     info.append(
+        createDetailRow("ID Pencarian:", booking.searchId || "—"),
         createDetailRow("ID Akomodasi:", booking.accommodationId || "—"),
+        createDetailRow("ID Kamar:", booking.roomId || (booking.accommodationId ? getRoomMasterId(booking.accommodationId, "pool-villa") : "—")),
         createDetailRow("Tipe Kamar:", booking.room || "—"),
         createDetailRow("Check-in:", formatDate(booking.checkIn)),
         createDetailRow("Check-out:", formatDate(booking.checkOut)),
@@ -778,9 +1086,19 @@ function createBookingCard(booking) {
         createDetailRow("Tamu:", (booking.dewasa || "1") + " Dewasa, " + (booking.anak || "0") + " Anak"),
         createDetailRow("Kamar:", (booking.kamar || "1") + " Kamar"),
         createDetailRow("Metode Bayar:", getPaymentMethodLabel(booking.paymentMethod)),
+        createDetailRow("ID Pembayaran:", booking.paymentId || "Belum dibayar"),
         createDetailRow("Status Bayar:", getPaymentStatusLabel(booking)),
         createDetailRow("Total:", booking.total || formatCurrency(Number(booking.totalAmount) || 0), true)
     );
+    if (booking.cancellationId) {
+        info.appendChild(createDetailRow("ID Pembatalan:", booking.cancellationId));
+    }
+    if (booking.refundId) {
+        info.append(
+            createDetailRow("ID Refund:", booking.refundId),
+            createDetailRow("Metode Refund:", getRefundMethodLabel(booking.refundMethod))
+        );
+    }
     body.appendChild(info);
     card.appendChild(body);
 
@@ -796,6 +1114,24 @@ function createBookingCard(booking) {
         actions.appendChild(createBookingAction("Batalkan", "cancel", booking.bookingId, "btn-ghost"));
     }
     if (booking.bookingStatus === "cancelled" && booking.paymentStatus === "paid" && booking.refundStatus !== "requested" && booking.refundStatus !== "refunded") {
+        const methodLabel = document.createElement("label");
+        methodLabel.className = "refund-method-field";
+        methodLabel.textContent = "Metode refund";
+        const methodSelect = document.createElement("select");
+        methodSelect.dataset.refundMethod = booking.bookingId;
+        methodSelect.setAttribute("aria-label", "Metode refund untuk " + booking.hotel);
+        [
+            ["original-payment", "Metode pembayaran asal"],
+            ["bank-transfer", "Transfer bank"],
+            ["e-wallet", "E-Wallet"]
+        ].forEach(function (optionData) {
+            const option = document.createElement("option");
+            option.value = optionData[0];
+            option.textContent = optionData[1];
+            methodSelect.appendChild(option);
+        });
+        methodLabel.appendChild(methodSelect);
+        actions.appendChild(methodLabel);
         actions.appendChild(createBookingAction("Ajukan Refund", "refund-request", booking.bookingId, "btn-primary"));
     }
     if (booking.refundStatus === "requested") {
@@ -826,6 +1162,17 @@ function updateBookingFilters() {
     const emptyMessage = document.getElementById("bookingSearchEmpty");
     if (emptyMessage) {
         emptyMessage.hidden = visibleCount > 0;
+        emptyMessage.replaceChildren();
+        if (!cards.length) {
+            emptyMessage.append("Belum ada riwayat reservasi tersimpan di browser ini. ");
+            const browseLink = document.createElement("a");
+            browseLink.href = "hotels.html";
+            browseLink.textContent = "Cari akomodasi";
+            emptyMessage.appendChild(browseLink);
+            emptyMessage.append(".");
+        } else if (!visibleCount) {
+            emptyMessage.textContent = "Transaksi tidak ditemukan. Coba kata kunci atau status lain.";
+        }
     }
 }
 
@@ -855,9 +1202,7 @@ function renderProfileBookings() {
         return;
     }
 
-    container.querySelectorAll(".booking-detail-card[data-status]").forEach(function (card) {
-        card.remove();
-    });
+    container.replaceChildren();
     const bookings = getBookings();
     bookings.forEach(function (booking) {
         container.appendChild(createBookingCard(booking));
@@ -868,7 +1213,6 @@ function renderProfileBookings() {
         emptyMessage = document.createElement("p");
         emptyMessage.id = "bookingSearchEmpty";
         emptyMessage.className = "booking-search-empty";
-        emptyMessage.textContent = "Transaksi tidak ditemukan. Coba kata kunci atau status lain.";
         container.appendChild(emptyMessage);
     }
 
@@ -910,6 +1254,7 @@ function initProfileActions() {
         }
         if (action === "pay" && confirm("Simulasikan pembayaran berhasil? Tidak ada uang sungguhan yang akan diproses.")) {
             changeBooking(bookingId, function (booking) {
+                booking.paymentId = booking.paymentId || generateMasterId("PAY", getTransactionIds(getBookings()));
                 booking.paymentStatus = "paid";
                 booking.bookingStatus = "confirmed";
                 booking.paidAt = new Date().toISOString();
@@ -918,6 +1263,8 @@ function initProfileActions() {
         }
         if (action === "cancel" && confirm("Batalkan reservasi ini? Jika sudah dibayar, ajukan refund dari riwayat setelah pembatalan.")) {
             changeBooking(bookingId, function (booking) {
+                booking.cancellationId = booking.cancellationId || generateMasterId("CNL", getTransactionIds(getBookings()));
+                booking.cancelledAt = new Date().toISOString();
                 booking.bookingStatus = "cancelled";
                 if (booking.paymentStatus !== "paid") {
                     booking.paymentStatus = "cancelled";
@@ -926,8 +1273,12 @@ function initProfileActions() {
             return;
         }
         if (action === "refund-request" && confirm("Ajukan refund untuk transaksi ini? Proses ini hanya simulasi lokal.")) {
+            const refundMethodSelect = button.closest(".booking-detail-card").querySelector("[data-refund-method]");
             changeBooking(bookingId, function (booking) {
+                booking.refundId = booking.refundId || generateMasterId("RFD", getTransactionIds(getBookings()));
+                booking.refundMethod = refundMethodSelect ? refundMethodSelect.value : "original-payment";
                 booking.refundStatus = "requested";
+                booking.refundRequestedAt = new Date().toISOString();
             });
             return;
         }
@@ -935,6 +1286,7 @@ function initProfileActions() {
             changeBooking(bookingId, function (booking) {
                 booking.refundStatus = "refunded";
                 booking.paymentStatus = "refunded";
+                booking.refundedAt = new Date().toISOString();
             });
         }
     });
@@ -945,6 +1297,10 @@ initReservationForm();
 initConfirmationActions();
 renderProfileBookings();
 initProfileActions();
+initializeAccommodationSearch();
+initializeAccommodationDetail();
+initializeFeaturedBookings();
+initializeProfileShortcut();
 
 function updateThemeToggleUI(theme) {
     const toggle = document.getElementById(themeToggleId);
@@ -1029,6 +1385,19 @@ function initializeTheme() {
 }
 
 initializeTheme();
+
+function initializeProfileShortcut() {
+    const headerActions = document.querySelector(".header-actions");
+    if (!headerActions || headerActions.querySelector('a[href="profile.html"]')) {
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = "profile.html";
+    link.className = "btn btn-outline btn-sm";
+    link.textContent = "Riwayat";
+    headerActions.insertBefore(link, headerActions.firstChild);
+}
 
 function saveConfirmedReservation(data) {
     const storageKey = "confirmedReservations";

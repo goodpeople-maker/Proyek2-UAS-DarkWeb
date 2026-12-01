@@ -63,7 +63,7 @@ text-align:center;
 color:var(--color-white);
 width:80%;
 z-index:10;
-animation:introFade 2s;
+animation:introFade .5s;
 }
 
 .intro-content h1{
@@ -101,7 +101,7 @@ margin:auto;
 width:70px;
 height:70px;
 border:5px solid rgba(255,255,255,.2);
-border-top:5px solid #d4af37;
+border-top:5px solid var(--color-gold);
 border-radius:50%;
 animation:spin 1s linear infinite;
 }
@@ -137,47 +137,47 @@ transform:rotate(360deg);
   color-scheme: light;
 
   /* Background */
-  --color-primary: #d1dff3;
-  --color-primary-light: #dfedf7;
+  --color-primary: #f3f5f7;
+  --color-primary-light: #fbfaf7;
 
   /* Secondary */
-  --color-secondary: #fce3cc;
-  --color-secondary-light: #f2e7db;
+  --color-secondary: #edf1f5;
+  --color-secondary-light: #f5f1e8;
 
   /* Accent */
-  --color-gold: #265d83;
-  --color-gold-light: #28648c;
-  --color-gold-dark: #244f70;
+  --color-gold: #0f766e;
+  --color-gold-light: #14b8a6;
+  --color-gold-dark: #115e59;
   --color-on-accent: #ffffff;
 
   /* Support */
-  --color-green: #285f48;
-  --color-yellow: #76520d;
-  --color-danger: #963b3b;
-  --color-info: #2f6688;
+  --color-green: #2d6c4d;
+  --color-yellow: #896312;
+  --color-danger: #a24343;
+  --color-info: #3f6f8e;
 
   /* Neutral */
   --color-white: #ffffff;
-  --color-cream: #243746;
-  --color-silver: #243746;
-  --color-muted: #4f6272;
-  --color-border: #d9e2ea;
+  --color-cream: #293747;
+  --color-silver: #293747;
+  --color-muted: #667487;
+  --color-border: #d6dde5;
 
   /* Cards */
-  --color-card: #c9f7e4;
-  --color-card2: #d7e7f7;
-  --color-card-hover: #e4f3da;
-  --color-surface: #f4d7d7;
+  --color-card: #ffffff;
+  --color-card2: #f5f1e8;
+  --color-card-hover: #faf5e8;
+  --color-surface: #eef2f6;
 
   /* Status */
-  --color-success: #285F48;
-  --color-warning: #76520D;
-  --color-danger: #963B3B;
-  --color-info: #2F6688;
+  --color-success: #2d6c4d;
+  --color-warning: #896312;
+  --color-danger: #a24343;
+  --color-info: #3f6f8e;
 
   /* Typography */
-  --font-heading: 'Georgia', 'Times New Roman', 'Palatino', serif;
-  --font-body: 'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif;
+  --font-heading: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Courier New', monospace;
 
   /* Sizes */
@@ -237,9 +237,9 @@ transform:rotate(360deg);
   --color-primary-light: #1b2b3d;
   --color-secondary: #152539;
   --color-secondary-light: #20354a;
-  --color-gold: #a6d4f2;
-  --color-gold-light: #c2e5fa;
-  --color-gold-dark: #2c5374;
+  --color-gold: #2dd4bf;
+  --color-gold-light: #5eead4;
+  --color-gold-dark: #0f766e;
   --color-on-accent: #152539;
   --color-green: #7cc5a1;
   --color-yellow: #e7bd68;
@@ -5054,6 +5054,14 @@ input:focus:valid {
   letter-spacing: 0.02em;
 }
 
+.search-master-id {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
 .booking-code {
   display: inline-block;
   margin-top: var(--space-xs);
@@ -5121,10 +5129,37 @@ input:focus:valid {
   font-family: var(--font-body);
 }
 
+.refund-method-field {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: var(--space-xs);
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.refund-method-field select {
+  min-height: 40px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  color: var(--color-silver);
+  font: inherit;
+}
+
 .booking-search-empty {
   padding: var(--space-xl);
   color: var(--color-muted);
   text-align: center;
+}
+
+.booking-search-empty a {
+  color: var(--color-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .booking-search-empty[hidden],

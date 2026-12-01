@@ -141,12 +141,21 @@
                   <input type="checkbox" id="filter-promo" name="quick-filter" value="promo">
                   <label for="filter-promo">Sedang promo</label>
                 </div>
+                <label for="filter-min-price" class="filter-control-label">Harga minimum per malam</label>
+                <select id="filter-min-price" class="sort-select">
+                  <option value="">Semua harga</option>
+                  <option value="1000000">Mulai Rp 1.000.000</option>
+                  <option value="3000000">Mulai Rp 3.000.000</option>
+                  <option value="5000000">Mulai Rp 5.000.000</option>
+                </select>
                 <label for="filter-budget" class="filter-control-label">Harga maksimal per malam</label>
                 <select id="filter-budget" class="sort-select">
                   <option value="">Semua harga</option>
                   <option value="2000000">Hingga Rp 2.000.000</option>
                   <option value="5000000">Hingga Rp 5.000.000</option>
                   <option value="7000000">Hingga Rp 7.000.000</option>
+                  <option value="10000000">Hingga Rp 10.000.000</option>
+                  <option value="15000000">Hingga Rp 15.000.000</option>
                 </select>
               </div>
 
@@ -217,7 +226,7 @@
 
               <!-- Search Results Info Bar -->
               <div class="search-results-info" id="listingSummary">
-                <div class="search-query">Menampilkan semua <strong>hotel &amp; villa</strong></div>
+                <div class="search-query">Menampilkan semua <strong>hotel &amp; villa</strong><span class="search-master-id" id="searchMasterId"></span></div>
                 <div class="results-count" id="listingCount" aria-live="polite">8 hasil ditemukan</div>
               </div>
               <div class="listing-controls">
